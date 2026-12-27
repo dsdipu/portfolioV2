@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),assert=require('assert')
-const src=path.resolve(process.env.SITE_SOURCE||'academic-site'),out=path.resolve('web')
+const src=path.resolve(process.env.SITE_SOURCE||'academic-site'),out=path.resolve(process.env.VERCEL?'dist':'web')
 const req=require('module').createRequire(src+'/package.json')
 const {buildSync}=req('esbuild')
 const cfg={absWorkingDir:src,bundle:true,jsx:'automatic',write:false,minify:true,define:{'process.env.NODE_ENV':'"production"'}}
@@ -24,7 +24,8 @@ const Site=mod.exports.default
 const react=req('react'),{renderToString}=req('react-dom/server')
 fs.mkdirSync(out,{recursive:true})
 for(const file of fs.readdirSync(out))if(file.endsWith('.html')&&file!=='index.html'&&!content.pages.some(p=>!p.hidden&&p.slug+'.html'===file))fs.rmSync(path.join(out,file))
-fs.copyFileSync('local/entry.html',out+'/admin.html')
+fs.copyFileSync('online/admin.html',out+'/admin.html')
+fs.writeFileSync(out+'/studio.js',buildSync({...cfg,platform:'browser',entryPoints:['../online/client.jsx']}).outputFiles[0].contents)
 fs.cpSync(src+'/public',out,{recursive:true,filter:p=>!p.includes('/backups')})
 const script=buildSync({...cfg,platform:'browser',stdin:{resolveDir:src,loader:'jsx',contents:`
 import React from 'react'

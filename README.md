@@ -1,9 +1,16 @@
-# Dipankar Sarkar · Portfolio v4.1.0
+# Dipankar Sarkar · Portfolio v4.2.0
 
-[Production](https://dsdipu.vercel.app/) serves the static web directory from main. The articles, resources, CV and media are included. The public /admin page links to a separate dashboard on your own computer. No ChatGPT login, cloud database or GitHub token is needed to edit locally.
+[Production](https://dsdipu.vercel.app/) · [Online dashboard](https://dsdipu.vercel.app/admin)
 
-## Start the dashboard
+## Online editing
 
+Vercel builds dist from academic-site/app/content.json and academic-site/public on each release to main. The tracked web folder is a legacy snapshot. The production dashboard uses api/studio.js and the four Production secrets ADMIN_USERNAME, ADMIN_PASSWORD_HASH, JWT_SECRET and GITHUB_TOKEN. Generate the first two locally with node local/setup.cjs. Use a unique random 32-byte secret and a fine-grained GitHub token limited to this repository with Contents read/write. Redeploy after rotating credentials. Never commit secrets.
+
+Sign in over HTTPS. Sessions last eight hours. Save draft stores an encrypted copy only in the current browser. Use Restore browser draft to retrieve it. Clearing site storage or rotating the session secret can make drafts unrecoverable. Export a private backup when needed.
+
+Preview first. Publish commits content and media to the public main branch and triggers a Vercel deployment. Even hidden entries are public in Git. Keep uploads under 2.5 MB combined per publish. Use History & backups to review an earlier revision before publishing it again. If the site changes in another tab, export your work and refresh before retrying.
+
+## Optional offline dashboard
 Install Git and Node.js 22.13+ (24 LTS recommended). Run in a terminal on the computer you use to edit.
 
 ```sh
