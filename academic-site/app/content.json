@@ -572,6 +572,16 @@
               "alt": "Batch 260 · Summer 2026",
               "url": "/mentorship",
               "link": "Mentorship details"
+            },
+            {
+              "type": "Entry",
+              "title": "Batch 262",
+              "label": "Fall 2026",
+              "text": "Software Engineering · Green University of Bangladesh",
+              "alt": "Batch 260 · Summer 2026",
+              "link": "Mentorship details",
+              "url": "/mentorship",
+              "image": "/uploads/0832bbe1b019ea3a77cc2b00af400530edadb16be3481e78e01ad21070cc2b08.jpeg"
             }
           ],
           "layout": "Gallery",
