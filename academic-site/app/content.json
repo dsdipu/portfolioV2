@@ -48,7 +48,8 @@
               "url": "https://www.linkedin.com/in/dsdipu/"
             }
           ],
-          "location": "Dhaka, Bangladesh"
+          "location": "Dhaka, Bangladesh",
+          "hidden": false
         },
         {
           "layout": "Columns",
@@ -257,6 +258,13 @@
               "label": "Summer 2026",
               "image": "/summer.png",
               "alt": "Green University of Bangladesh Summer 2026 mentor announcement for Batch 260"
+            },
+            {
+              "type": "Image",
+              "title": "Batch 262",
+              "label": "Fall 2026",
+              "alt": "Green University of Bangladesh Fall 2026 mentor announcement for Batch 262",
+              "image": "/uploads/0832bbe1b019ea3a77cc2b00af400530edadb16be3481e78e01ad21070cc2b08.jpeg"
             }
           ]
         },
