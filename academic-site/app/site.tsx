@@ -118,8 +118,8 @@ export default function Site({c,index=0}:{c:any,index?:number}){
  const menu=useRef<HTMLDivElement>(null)
  useEffect(()=>{function close(e:Event){if(!menu.current?.contains(e.target as Node))expand(false)}
  function hash(){select(location.hash.slice(1))}
- hash();window.addEventListener('hashchange',hash);document.addEventListener('pointerdown',close)
- return ()=>{document.removeEventListener('pointerdown',close);window.removeEventListener('hashchange',hash)}},[])
+ hash();window.addEventListener('hashchange',hash);document.addEventListener('click',close)
+ return ()=>{document.removeEventListener('click',close);window.removeEventListener('hashchange',hash)}},[])
  const links=c.pages.flatMap((p:any,j:number)=>p.hidden||p.group==='Unlisted'?[]:[{name:p.label,href:'/'+p.slug,id:'',j},...p.sections.filter((s:any)=>s.nav&&!s.hidden).map((s:any)=>({name:s.nav,href:(j===index?'':'/'+p.slug)+'#'+s.id,id:s.id,j}))])
  const grouped=(l:any)=>!!c.pages[l.j].group
  const navLink=(l:any)=><a key={l.href} className={l.id==='contact'?'contactLink':index===l.j&&(active===l.id||(!l.id&&!links.some((v:any)=>v.j===index&&v.id===active)))?'current':''} onClick={()=>{select(l.id);set(false);expand(false)}} href={l.href}>{l.id==='contact'&&<Mail size={17}/>}{l.name}</a>
