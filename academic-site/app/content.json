@@ -1,0 +1,1475 @@
+{
+  "brand": "DS",
+  "name": "Dipankar Sarkar",
+  "title": "Dipankar Sarkar | Software Engineering",
+  "description": "Software engineering undergraduate at Green University of Bangladesh exploring requirements engineering, machine learning and software architecture.",
+  "accent": "#185ada",
+  "background": "#0c203c",
+  "font": "Sans",
+  "footer": "© 2026 Dipankar Sarkar",
+  "admin": "Admin",
+  "pages": [
+    {
+      "label": "Home",
+      "slug": "",
+      "sections": [
+        {
+          "layout": "Profile",
+          "title": "Dipankar Sarkar",
+          "label": "Software Engineering Undergraduate",
+          "id": "about",
+          "image": "/waistcoat.webp",
+          "alt": "Dipankar Sarkar",
+          "subtitle": "Green University of Bangladesh",
+          "text": "I’m a third-year software engineering student studying how developers describe and design software. I also mentor junior students and lead the Green Software Engineering Club.",
+          "items": [
+            {
+              "type": "Button",
+              "icon": "Mail",
+              "title": "Get in touch",
+              "url": "mailto:mr.sarkar9979@gmail.com"
+            },
+            {
+              "type": "Link",
+              "title": "View CV",
+              "url": "/cv",
+              "icon": "File"
+            },
+            {
+              "type": "Social",
+              "title": "GitHub",
+              "icon": "Github",
+              "url": "https://github.com/dsdipu"
+            },
+            {
+              "type": "Social",
+              "title": "LinkedIn",
+              "icon": "Linkedin",
+              "url": "https://www.linkedin.com/in/dsdipu/"
+            }
+          ],
+          "location": "Dhaka, Bangladesh"
+        },
+        {
+          "layout": "Columns",
+          "title": "Research interests",
+          "id": "research",
+          "nav": "Research",
+          "items": [
+            {
+              "type": "Topic",
+              "icon": "File",
+              "title": "Requirements engineering",
+              "text": "How can user stories and acceptance criteria make software requirements less ambiguous?",
+              "detail": "My current draft, “Refining User Stories for Clearer Software Requirements,” compares ways of writing user stories and making their acceptance criteria testable.",
+              "more": "Research focus"
+            },
+            {
+              "type": "Topic",
+              "icon": "Network",
+              "title": "Machine learning",
+              "text": "Which features distinguish AI-generated code from human-written code across different models?",
+              "detail": "I’m reading about code classification and how performance changes when a detector encounters code from an unfamiliar model.",
+              "more": "Research focus"
+            },
+            {
+              "type": "Topic",
+              "icon": "Layers",
+              "title": "Software architecture",
+              "text": "When does a growing application benefit from moving beyond a monolithic architecture?",
+              "detail": "I’m interested in the trade-offs between simpler deployment and independent scaling, especially for university systems with brief periods of heavy traffic.",
+              "more": "Research focus"
+            }
+          ]
+        },
+        {
+          "id": "highlights",
+          "title": "Academic highlights",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Software Engineering",
+              "label": "Green University of Bangladesh",
+              "text": "B.Sc. student since 2024. Named to the Dean’s List in Fall 2024 and Spring 2025.",
+              "url": "/profile",
+              "link": "Education & skills",
+              "icon": "Education"
+            },
+            {
+              "type": "Entry",
+              "title": "Student leadership",
+              "label": "Green Software Engineering Club",
+              "text": "As president, I organize workshops and peer code reviews. I also mentored two cohorts at GUB.",
+              "url": "/experience",
+              "link": "Experience & activities",
+              "icon": "Network"
+            },
+            {
+              "type": "Entry",
+              "title": "IDPC Logic Battle",
+              "label": "Competitive programming",
+              "text": "Second runner-up in the 2025 interdepartmental programming contest at GUB.",
+              "icon": "Code",
+              "url": "/achievements",
+              "link": "Awards & certificates"
+            }
+          ],
+          "layout": "Columns",
+          "text": ""
+        },
+        {
+          "layout": "Text",
+          "title": "Contact",
+          "nav": "Contact",
+          "id": "contact",
+          "text": "I welcome questions about my projects, research interests and teaching materials.",
+          "items": [
+            {
+              "type": "Link",
+              "title": "mr.sarkar9979@gmail.com",
+              "icon": "Mail",
+              "url": "mailto:mr.sarkar9979@gmail.com"
+            },
+            {
+              "type": "Link",
+              "title": "WhatsApp · mr_sarkar2.0",
+              "icon": "WhatsApp",
+              "url": "https://wa.me/mr_sarkar2.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Projects",
+      "slug": "projects",
+      "group": "",
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Software projects",
+          "items": [
+            {
+              "type": "Link",
+              "title": "GitHub profile",
+              "url": "https://github.com/dsdipu",
+              "icon": "Github"
+            }
+          ],
+          "layout": "Text",
+          "text": "I’ve worked on desktop and web applications, from a restaurant billing system to a database-backed hostel management tool."
+        },
+        {
+          "id": "work",
+          "title": "Applications & websites",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Bangla Bhojon",
+              "label": "Java · Swing",
+              "text": "A desktop application for restaurant staff to manage orders and prepare bills.",
+              "url": "https://github.com/dsdipu/bangla-bhojon",
+              "link": "View repository",
+              "image": "/records/bangla-bhojon.webp",
+              "alt": "Bangla Bhojon interface"
+            },
+            {
+              "type": "Entry",
+              "title": "Hostel Management System",
+              "label": "PHP · MySQL",
+              "text": "A web application for managing student accommodation records.",
+              "url": "https://github.com/dsdipu/Hostel-Management-System",
+              "link": "View repository",
+              "image": "/records/hostel.png",
+              "alt": "Hostel Management System interface"
+            },
+            {
+              "type": "Entry",
+              "title": "Khuda Lagche",
+              "label": "HTML · Tailwind CSS",
+              "text": "A responsive landing page showcasing Bangladeshi food.",
+              "url": "https://github.com/dsdipu/khuda-lagche",
+              "link": "View repository",
+              "image": "/records/khuda.webp",
+              "alt": "Khuda Lagche interface"
+            },
+            {
+              "type": "Entry",
+              "title": "Personal academic portfolio",
+              "label": "HTML · CSS · JavaScript",
+              "text": "A responsive site for my academic background, projects and achievements.",
+              "url": "https://github.com/dsdipu/portfolio",
+              "link": "View repository",
+              "image": "/records/portfolio.png",
+              "alt": "Personal academic portfolio interface"
+            }
+          ],
+          "layout": "Gallery",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "label": "Mentorship",
+      "slug": "mentorship",
+      "sections": [
+        {
+          "id": "overview",
+          "layout": "Text",
+          "title": "Student mentorship",
+          "text": "At Green University of Bangladesh, I mentored two cohorts of software engineering students. I used everyday situations to help juniors move from understanding a problem to writing code and designing databases.",
+          "items": [
+            {
+              "type": "Link",
+              "title": "Teaching materials",
+              "url": "#resources",
+              "icon": "Book"
+            }
+          ]
+        },
+        {
+          "id": "cohorts",
+          "layout": "Columns",
+          "title": "Mentorship cohorts",
+          "items": [
+            {
+              "type": "Image",
+              "title": "Batch 261",
+              "label": "Spring 2026",
+              "image": "/spring.webp",
+              "alt": "Green University of Bangladesh Spring 2026 mentor announcement for Batch 261"
+            },
+            {
+              "type": "Image",
+              "title": "Batch 260",
+              "label": "Summer 2026",
+              "image": "/summer.png",
+              "alt": "Green University of Bangladesh Summer 2026 mentor announcement for Batch 260"
+            }
+          ]
+        },
+        {
+          "id": "teaching",
+          "layout": "Rows",
+          "title": "What I teach",
+          "text": "One example of my approach is a library lending system. The same problem gives students four ways to think about software.",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Structured programming in C",
+              "text": "Start with a list of borrowed books. Use a loop to check each due date and a condition to count overdue books.",
+              "icon": "Code"
+            },
+            {
+              "type": "Entry",
+              "title": "Object-oriented programming in Java",
+              "text": "Model a book, a reader and a loan as separate objects. Decide which object should track a return date and which should record availability.",
+              "icon": "Layers"
+            },
+            {
+              "type": "Entry",
+              "title": "Database management systems",
+              "text": "Connect books and readers through a loans table. Use keys to keep records consistent, then write a query to find unreturned books.",
+              "icon": "Network"
+            },
+            {
+              "type": "Entry",
+              "title": "Data flow diagrams",
+              "text": "Trace a borrowing request from the reader to the lending process, through the data stores and back to the reader as a confirmation.",
+              "icon": "File"
+            }
+          ]
+        },
+        {
+          "id": "resources",
+          "layout": "Text",
+          "title": "Teaching materials",
+          "text": "Browse my course resource index or visit my YouTube channel for video lessons.",
+          "items": [
+            {
+              "type": "Button",
+              "title": "Course materials",
+              "url": "/course-materials",
+              "icon": "Book"
+            },
+            {
+              "type": "Link",
+              "title": "YouTube",
+              "url": "https://youtube.com/@DIPUSWE",
+              "icon": "Globe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Profile",
+      "slug": "profile",
+      "group": "Explore",
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Academic profile",
+          "items": [
+            {
+              "type": "Button",
+              "title": "View CV",
+              "url": "/cv",
+              "icon": "File"
+            },
+            {
+              "type": "Link",
+              "title": "Research interests",
+              "url": "/#research",
+              "icon": "Book"
+            }
+          ],
+          "layout": "Text",
+          "text": "I study software engineering at Green University of Bangladesh. My interest in teaching grew through mentoring, and I’m now exploring research in requirements engineering and software architecture."
+        },
+        {
+          "id": "education",
+          "title": "Education",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "B.Sc. in Software Engineering",
+              "label": "2024 – Present",
+              "text": "Green University of Bangladesh · Dhaka, Bangladesh",
+              "url": "/achievements",
+              "link": "Dean’s List records"
+            },
+            {
+              "type": "Entry",
+              "title": "Higher Secondary Certificate · Science",
+              "label": "2019 – 2021",
+              "text": "Kabi Nazrul Govt. College · GPA 5.00"
+            },
+            {
+              "type": "Entry",
+              "title": "Secondary School Certificate · Science",
+              "label": "2017 – 2019",
+              "text": "Sholla High School & College · GPA 4.78"
+            }
+          ],
+          "layout": "Rows",
+          "text": ""
+        },
+        {
+          "id": "skills",
+          "title": "Skills",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Programming & web",
+              "label": "",
+              "text": "C, C++, Java, Python, JavaScript, PHP, HTML and CSS.",
+              "icon": "Code",
+              "url": "/projects",
+              "link": "See projects"
+            },
+            {
+              "type": "Entry",
+              "title": "Computer science",
+              "label": "",
+              "text": "Database systems, SQL, object-oriented programming, operating systems, system design and Git.",
+              "icon": "Layers"
+            },
+            {
+              "type": "Entry",
+              "title": "Teaching & leadership",
+              "label": "",
+              "text": "Academic mentoring, technical writing, event management, communication and critical thinking.",
+              "icon": "Book",
+              "url": "/mentorship",
+              "link": "Teaching approach"
+            }
+          ],
+          "layout": "Columns",
+          "text": ""
+        },
+        {
+          "id": "languages",
+          "title": "Languages",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Bangla",
+              "label": "",
+              "text": "Native speaker, reader and writer."
+            },
+            {
+              "type": "Entry",
+              "title": "English",
+              "label": "",
+              "text": "Conversational speaking and listening. Proficient reading and writing."
+            },
+            {
+              "type": "Entry",
+              "title": "Hindi",
+              "label": "",
+              "text": "Fluent speaking and listening."
+            }
+          ],
+          "layout": "Columns",
+          "text": ""
+        },
+        {
+          "id": "elsewhere",
+          "title": "Elsewhere",
+          "items": [
+            {
+              "type": "Link",
+              "title": "GitHub",
+              "url": "https://github.com/dsdipu",
+              "icon": "Github"
+            },
+            {
+              "type": "Link",
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/dsdipu/",
+              "icon": "Linkedin"
+            },
+            {
+              "type": "Link",
+              "title": "YouTube",
+              "url": "https://youtube.com/@DIPUSWE",
+              "icon": ""
+            },
+            {
+              "type": "Link",
+              "title": "Facebook",
+              "url": "https://www.facebook.com/dsdipu0",
+              "icon": ""
+            },
+            {
+              "type": "Link",
+              "title": "Instagram",
+              "url": "https://instagram.com/dsdipu0",
+              "icon": ""
+            }
+          ],
+          "layout": "Text",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "label": "Experience",
+      "slug": "experience",
+      "group": "Explore",
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Leadership & experience",
+          "items": [
+            {
+              "type": "Link",
+              "title": "Leadership",
+              "url": "#leadership",
+              "icon": ""
+            },
+            {
+              "type": "Link",
+              "title": "Mentorship",
+              "url": "#mentoring",
+              "icon": ""
+            },
+            {
+              "type": "Link",
+              "title": "Competitions",
+              "url": "#competitions",
+              "icon": ""
+            },
+            {
+              "type": "Link",
+              "title": "Community",
+              "url": "#community",
+              "icon": ""
+            }
+          ],
+          "layout": "Text",
+          "text": "My work outside the classroom includes organizing technical workshops, mentoring junior students and representing my university at competitions."
+        },
+        {
+          "id": "leadership",
+          "title": "Campus leadership",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "President, GSEC",
+              "label": "September 2025",
+              "text": "I lead the Green Software Engineering Club and organize technical workshops, peer code reviews and student events.",
+              "image": "/records/president-gsec.webp",
+              "alt": "President, GSEC · September 2025",
+              "url": "",
+              "link": ""
+            },
+            {
+              "type": "Entry",
+              "title": "Joint Media & IT Secretary",
+              "label": "November 2025",
+              "text": "I support digital communication and IT operations for the Green University Sanatani Committee.",
+              "image": "/records/joint-media-it-secretary.webp",
+              "alt": "Joint Media & IT Secretary · November 2025",
+              "url": "",
+              "link": ""
+            },
+            {
+              "type": "Entry",
+              "title": "Campus Leader",
+              "label": "May 2026",
+              "text": "I represent TechnoNext Academy on campus and help students get involved in its programs.",
+              "image": "/records/campusAmbasadorTechnoNext.jpeg",
+              "alt": "Campus Leader · May 2026",
+              "url": "",
+              "link": ""
+            }
+          ],
+          "layout": "Gallery",
+          "text": ""
+        },
+        {
+          "id": "mentoring",
+          "title": "Student mentorship",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Batch 261",
+              "label": "Spring 2026",
+              "text": "Software Engineering · Green University of Bangladesh",
+              "image": "/spring.webp",
+              "alt": "Batch 261 · Spring 2026",
+              "url": "/mentorship",
+              "link": "Mentorship details"
+            },
+            {
+              "type": "Entry",
+              "title": "Batch 260",
+              "label": "Summer 2026",
+              "text": "Software Engineering · Green University of Bangladesh",
+              "image": "/summer.png",
+              "alt": "Batch 260 · Summer 2026",
+              "url": "/mentorship",
+              "link": "Mentorship details"
+            }
+          ],
+          "layout": "Gallery",
+          "text": ""
+        },
+        {
+          "id": "competitions",
+          "title": "Competitions",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "GUB Logic Battle",
+              "label": "March 2025",
+              "text": "Second runner-up in the Inter Department Programming Contest.",
+              "image": "/records/idpc-2nd-runner-up.webp",
+              "alt": "GUB Logic Battle · March 2025",
+              "url": "",
+              "link": ""
+            },
+            {
+              "type": "Entry",
+              "title": "CodeClash at Oscillon",
+              "label": "September 2025",
+              "text": "Represented GUB in an inter-university programming contest organized by IEEE AUST.",
+              "image": "/records/participant-aust-codeclash.webp",
+              "alt": "CodeClash at Oscillon · September 2025",
+              "url": "",
+              "link": ""
+            },
+            {
+              "type": "Entry",
+              "title": "Neuro Sprint 1.0",
+              "label": "November 2025",
+              "text": "Third place in the sprint typing competition organized by GENESIS.",
+              "image": "/records/typing-contest-3rd.webp",
+              "alt": "Neuro Sprint 1.0 · November 2025",
+              "url": "",
+              "link": ""
+            }
+          ],
+          "layout": "Gallery",
+          "text": ""
+        },
+        {
+          "id": "community",
+          "title": "Community & industry",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Planet LangLit",
+              "label": "January 2026",
+              "text": "Volunteered with the English Department to support the language and literature festival.",
+              "image": "/records/planet-langlit-volunteer.webp",
+              "alt": "Planet LangLit · January 2026",
+              "url": "",
+              "link": ""
+            },
+            {
+              "type": "Entry",
+              "title": "TechnoNext industry visit",
+              "label": "April 2026",
+              "text": "Visited TechnoNext to learn how software teams work in industry.",
+              "image": "/records/industryVisit.jpg",
+              "alt": "TechnoNext industry visit · April 2026",
+              "url": "",
+              "link": ""
+            }
+          ],
+          "layout": "Gallery",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "label": "Awards & certificates",
+      "slug": "achievements",
+      "group": "Explore",
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Awards & certificates",
+          "items": [
+            {
+              "type": "Link",
+              "title": "Certificate gallery",
+              "url": "#credentials",
+              "icon": ""
+            },
+            {
+              "type": "Link",
+              "title": "Other honours",
+              "url": "#honours",
+              "icon": ""
+            }
+          ],
+          "layout": "Text",
+          "text": "My academic and competition highlights include two semesters on the Dean’s List and second runner-up at GUB Logic Battle 2025."
+        },
+        {
+          "id": "credentials",
+          "title": "Certificate gallery",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Dean’s List · Fall 2024",
+              "label": "Green University of Bangladesh",
+              "text": "",
+              "image": "/records/certificate-1.webp",
+              "alt": "Dean’s List · Fall 2024 — Green University of Bangladesh",
+              "category": "Academic"
+            },
+            {
+              "type": "Entry",
+              "title": "Dean’s List · Spring 2025",
+              "label": "Green University of Bangladesh",
+              "text": "",
+              "image": "/records/certificate-2.webp",
+              "alt": "Dean’s List · Spring 2025 — Green University of Bangladesh",
+              "category": "Academic"
+            },
+            {
+              "type": "Entry",
+              "title": "IDPC · Second runner-up",
+              "label": "GUB Logic Battle 2025",
+              "text": "",
+              "image": "/records/certificate-3.webp",
+              "alt": "IDPC · Second runner-up — GUB Logic Battle 2025",
+              "category": "Competitions"
+            },
+            {
+              "type": "Entry",
+              "title": "Decoding the Basics of Research",
+              "label": "GURPC · May 2026",
+              "text": "",
+              "image": "/records/certificate-4.png",
+              "alt": "Decoding the Basics of Research — GURPC · May 2026",
+              "category": "Events"
+            },
+            {
+              "type": "Entry",
+              "title": "Sprint typing",
+              "label": "GENESIS",
+              "text": "",
+              "image": "/records/certificate-5.webp",
+              "alt": "Sprint typing — GENESIS",
+              "category": "Competitions"
+            },
+            {
+              "type": "Entry",
+              "title": "IEEE Day",
+              "label": "IEEE GUB",
+              "text": "",
+              "image": "/records/certificate-6.webp",
+              "alt": "IEEE Day — IEEE GUB",
+              "category": "Events"
+            },
+            {
+              "type": "Entry",
+              "title": "Blockchain technology",
+              "label": "IEEE GUB",
+              "text": "",
+              "image": "/records/certificate-7.webp",
+              "alt": "Blockchain technology — IEEE GUB",
+              "category": "Events"
+            },
+            {
+              "type": "Entry",
+              "title": "C programming",
+              "label": "DataFlair",
+              "text": "",
+              "image": "/records/certificate-8.webp",
+              "alt": "C programming — DataFlair",
+              "category": "Courses"
+            },
+            {
+              "type": "Entry",
+              "title": "WordPress development",
+              "label": "Coursera",
+              "text": "",
+              "image": "/records/certificate-9.webp",
+              "alt": "WordPress development — Coursera",
+              "category": "Courses"
+            },
+            {
+              "type": "Entry",
+              "title": "WordPress development",
+              "label": "W3Topper",
+              "text": "",
+              "image": "/records/certificate-10.webp",
+              "alt": "WordPress development — W3Topper",
+              "category": "Courses"
+            },
+            {
+              "type": "Entry",
+              "title": "HTML",
+              "label": "Udemy",
+              "text": "",
+              "image": "/records/certificate-11.webp",
+              "alt": "HTML — Udemy",
+              "category": "Courses"
+            },
+            {
+              "type": "Entry",
+              "title": "HTML5 & CSS3",
+              "label": "Udemy",
+              "text": "",
+              "image": "/records/certificate-12.webp",
+              "alt": "HTML5 & CSS3 — Udemy",
+              "category": "Courses"
+            },
+            {
+              "type": "Entry",
+              "title": "CSS & JavaScript",
+              "label": "Udemy",
+              "text": "",
+              "image": "/records/certificate-13.webp",
+              "alt": "CSS & JavaScript — Udemy",
+              "category": "Courses"
+            },
+            {
+              "type": "Entry",
+              "title": "Basic freelancing",
+              "label": "10 Minute School",
+              "text": "",
+              "image": "/records/certificate-14.webp",
+              "alt": "Basic freelancing — 10 Minute School",
+              "category": "Courses"
+            },
+            {
+              "type": "Entry",
+              "title": "Smart Money Skills for Life",
+              "label": "Passport to Learning",
+              "text": "",
+              "image": "/records/certificate-15.jpg",
+              "alt": "Smart Money Skills for Life — Passport to Learning",
+              "category": "Courses"
+            },
+            {
+              "type": "Entry",
+              "title": "IQ test",
+              "label": "Cerebrum",
+              "text": "",
+              "image": "/records/certificate-16.webp",
+              "alt": "IQ test — Cerebrum",
+              "category": "Assessments"
+            }
+          ],
+          "layout": "Gallery",
+          "text": ""
+        },
+        {
+          "id": "honours",
+          "title": "Other honours",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Top academic result in batch",
+              "label": "",
+              "text": "",
+              "image": "/records/top-academic-result-in-batch.webp",
+              "alt": "Top academic result in batch"
+            },
+            {
+              "type": "Entry",
+              "title": "Departmental recognition for IDPC",
+              "label": "",
+              "text": "",
+              "image": "/records/departmental-honor-for-idpc-logic-battle.webp",
+              "alt": "Departmental recognition for IDPC"
+            },
+            {
+              "type": "Entry",
+              "title": "Fruit Festival gaming prize",
+              "label": "",
+              "text": "",
+              "image": "/records/fruit-festival-gaming-prize.webp",
+              "alt": "Fruit Festival gaming prize"
+            }
+          ],
+          "layout": "Gallery",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "label": "Writing & resources",
+      "slug": "writing",
+      "group": "Explore",
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Writing & resources",
+          "items": [
+            {
+              "type": "Button",
+              "title": "Course materials",
+              "url": "/course-materials",
+              "icon": "Book"
+            },
+            {
+              "type": "Link",
+              "title": "Video lessons",
+              "url": "https://youtube.com/@DIPUSWE",
+              "icon": "Globe"
+            }
+          ],
+          "layout": "Text",
+          "text": "Notes from my time as a student, club president and mentor."
+        },
+        {
+          "id": "articles",
+          "title": "Articles",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Leading a University Club: What I Learned in My First Year as President of GSEC",
+              "label": "Leadership",
+              "text": "What running GSEC taught me about listening, delegating and organizing student events.",
+              "url": "/post-leadership",
+              "link": "Read article"
+            },
+            {
+              "type": "Entry",
+              "title": "Why Every CS Student Should Learn Data Structures Early",
+              "label": "Programming",
+              "text": "How a contest problem changed the way I choose data structures.",
+              "url": "/post-datastructures",
+              "link": "Read article"
+            },
+            {
+              "type": "Entry",
+              "title": "How I Balance Academics, Mentorship & Self-Learning Without Burning Out",
+              "label": "Student life",
+              "text": "How I divide my time between classes, mentorship and independent study.",
+              "url": "/post-balance",
+              "link": "Read article"
+            }
+          ],
+          "layout": "Rows",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "label": "Leading a University Club: What I Learned in My First Year as President of GSEC",
+      "slug": "post-leadership",
+      "group": "Unlisted",
+      "sections": [
+        {
+          "title": "Leading a University Club: What I Learned in My First Year as President of GSEC",
+          "id": "article",
+          "layout": "Article",
+          "items": [
+            {
+              "type": "Text",
+              "text": "When I was elected President of the Green Software Engineering Club (GSEC), I thought leadership meant having answers. I thought it meant standing at the front of a room, confident and decisive, with a clear plan for everything. I was wrong — and that wrongness taught me more than any textbook ever could."
+            },
+            {
+              "type": "Heading",
+              "title": "The Weight of the Role"
+            },
+            {
+              "type": "Text",
+              "text": "The title comes fast. The responsibilities come faster. Within the first week of taking charge, I was dealing with event logistics, member concerns, budget discussions with faculty advisors, and the quiet but real pressure of maintaining a club culture that had been built before me."
+            },
+            {
+              "type": "Text",
+              "text": "I quickly realized that leadership is not about the leader at all. It is entirely about the people around you. The moment I stopped asking \"what should I do?\" and started asking \"what does my team need?\" — everything shifted."
+            },
+            {
+              "type": "Quote",
+              "text": "\"A leader's job is not to do the work for others. It is to create the conditions in which others can do their best work.\""
+            },
+            {
+              "type": "Heading",
+              "title": "Lesson 1: People Need to Feel Heard Before They Feel Led"
+            },
+            {
+              "type": "Text",
+              "text": "In my first month, I made the classic mistake of proposing ideas before asking for input. I had a vision, and I was excited about it. But when I presented it to the team, the response was lukewarm — not because the ideas were bad, but because the team had not been part of building them."
+            },
+            {
+              "type": "Text",
+              "text": "I changed my approach completely. Before every major decision, I started holding open discussions. I created a group where members could drop ideas at any hour. I made it clear that my job was to facilitate, not dictate. Within weeks, the engagement improved dramatically. People showed up because they felt they owned a piece of what we were building."
+            },
+            {
+              "type": "Heading",
+              "title": "Lesson 2: Consistency Matters More Than Passion"
+            },
+            {
+              "type": "Text",
+              "text": "Passion is easy at the start. Every club president starts with fire. But passion without structure fades. I learned to build systems — regular meeting schedules, clear task assignments, follow-up processes. The members who initially seemed unmotivated turned out to simply need clarity. When they knew exactly what was expected of them and when, they delivered."
+            },
+            {
+              "type": "Text",
+              "text": "I also learned the value of showing up consistently — even when nothing significant was happening. Attending small events, checking in on junior members, being present in the group chat without always having an announcement. Consistency builds trust in a way that grand speeches never can."
+            },
+            {
+              "type": "Heading",
+              "title": "Lesson 3: Your Ego Will Be Your Biggest Obstacle"
+            },
+            {
+              "type": "Text",
+              "text": "There were moments when I was wrong and someone junior pointed it out. The instinct was to defend my position. Leadership, I discovered, requires the opposite instinct — to pause, consider, and, when appropriate, change course publicly."
+            },
+            {
+              "type": "Text",
+              "text": "Admitting a mistake openly did not make me look weak to the team. It made me look trustworthy. It showed that I cared more about getting it right than about being seen as right. That distinction, once understood, is one of the most powerful tools a leader has."
+            },
+            {
+              "type": "Heading",
+              "title": "Lesson 4: Build People, Not Just Events"
+            },
+            {
+              "type": "Text",
+              "text": "A club measures its success not in the number of events it runs, but in the growth of its members. I started investing time in identifying talented juniors and creating opportunities for them to step into visible roles — moderating sessions, leading workshops, representing the club externally."
+            },
+            {
+              "type": "Text",
+              "text": "That investment created something I did not expect: loyalty and momentum. When members feel their growth is tied to the club's growth, they stop being attendees and start being contributors."
+            },
+            {
+              "type": "Heading",
+              "title": "Looking Forward"
+            },
+            {
+              "type": "Text",
+              "text": "My first year has been a masterclass in humility, patience, and the quiet power of consistency. GSEC has grown — in events, in membership, in confidence. But more importantly, it has grown in identity. There is now a culture of initiative, of mutual respect, and of shared ownership."
+            },
+            {
+              "type": "Text",
+              "text": "If you are about to step into a leadership role for the first time — in a club, a team, or anywhere else — know this: the title is the smallest part of the job. The real work is in the listening, the showing up, and the daily decision to put your team before yourself."
+            },
+            {
+              "type": "Text",
+              "text": "That is what leadership actually looks like. And I am still learning it."
+            }
+          ],
+          "text": "Dipankar Sarkar · Leadership · 3 min read"
+        },
+        {
+          "title": "More writing",
+          "id": "related",
+          "layout": "Text",
+          "items": [
+            {
+              "type": "Link",
+              "title": "Why Every CS Student Should Learn Data Structures Early",
+              "url": "/post-datastructures"
+            },
+            {
+              "type": "Link",
+              "title": "How I Balance Academics, Mentorship & Self-Learning Without Burning Out",
+              "url": "/post-balance"
+            },
+            {
+              "type": "Link",
+              "title": "All articles",
+              "url": "/writing"
+            }
+          ],
+          "text": ""
+        }
+      ]
+    },
+    {
+      "label": "Why Every CS Student Should Learn Data Structures Early",
+      "slug": "post-datastructures",
+      "group": "Unlisted",
+      "sections": [
+        {
+          "title": "Why Every CS Student Should Learn Data Structures Early",
+          "id": "article",
+          "layout": "Article",
+          "items": [
+            {
+              "type": "Text",
+              "text": "I remember the first time I encountered a problem in a competitive programming contest that I simply could not solve — not because I lacked logic, but because I did not have the right tool. I was trying to cut wood with a spoon. The problem required a segment tree. I did not know what that was."
+            },
+            {
+              "type": "Text",
+              "text": "That moment, frustrating as it was, became one of the most important lessons of my academic journey: the data structure you choose does not just determine how fast your code runs. It determines whether you can even solve the problem at all."
+            },
+            {
+              "type": "Heading",
+              "title": "What Are Data Structures, Really?"
+            },
+            {
+              "type": "Text",
+              "text": "Most students, when they hear \"data structures,\" think of arrays, linked lists, and maybe a stack or queue. And while those are the building blocks, data structures are something far more profound. They are ways of organizing information so that you can ask questions of it efficiently."
+            },
+            {
+              "type": "Text",
+              "text": "Think of a dictionary. You do not read every page to find a word — you use alphabetical ordering, which is itself a data structure choice. A phone book, a hospital patient database, a social media feed — all of these are shaped fundamentally by the data structures powering them underneath."
+            },
+            {
+              "type": "Quote",
+              "text": "\"Bad programmers worry about the code. Good programmers worry about data structures and their relationships.\" — Linus Torvalds"
+            },
+            {
+              "type": "Heading",
+              "title": "The Moment It Changed for Me"
+            },
+            {
+              "type": "Text",
+              "text": "When I started participating in competitive programming at Green University, my initial approach was to brute-force everything. Write a loop. Nest another loop if needed. Submit. Get a Time Limit Exceeded verdict. Repeat."
+            },
+            {
+              "type": "Text",
+              "text": "It was only after studying arrays more deeply — understanding cache locality, pointer arithmetic, and how memory layout affects performance — that I started to think differently. Then came hashmaps, and problems that once took me hours began resolving in minutes. Then trees. Then graphs. Each new structure opened an entirely new category of problems I could now approach with confidence."
+            },
+            {
+              "type": "Heading",
+              "title": "Why Early Matters"
+            },
+            {
+              "type": "Text",
+              "text": "Here is what nobody tells you in first year: every course you take later — databases, operating systems, algorithms, artificial intelligence — assumes you already think in terms of data structures. If you do not, you will constantly be playing catch-up."
+            },
+            {
+              "type": "Text",
+              "text": "Learning data structures early does something else, too. It trains you to think about the shape of a problem before you start writing code. A student who understands data structures will ask: \"What are the operations I need to perform, and how frequently?\" before touching a keyboard. That habit — of asking the right questions before committing to a solution — is worth more than any specific technical skill."
+            },
+            {
+              "type": "Heading",
+              "title": "Where to Start"
+            },
+            {
+              "type": "Text",
+              "text": "You do not need to memorize every data structure at once. Start with the fundamentals and build genuine intuition for each one before moving on. Arrays and strings first — understand how memory works. Then stacks and queues — understand LIFO and FIFO thinking. Then hashmaps — understand key-value relationships and hashing. Then trees and graphs — understand hierarchy and connectivity."
+            },
+            {
+              "type": "Text",
+              "text": "Practice each one by solving real problems, not just reading about them. Use platforms like Codeforces, LeetCode, or HackerRank. The problems will force you to apply what you know and expose exactly where your understanding is shallow."
+            },
+            {
+              "type": "Heading",
+              "title": "A Note for Bangladeshi Students Specifically"
+            },
+            {
+              "type": "Text",
+              "text": "In our academic system, data structures are often taught theoretically — definitions, diagrams, and exam questions. Very few students are pushed to implement and apply these structures under time pressure or real constraints. That gap is costly."
+            },
+            {
+              "type": "Text",
+              "text": "I would encourage every CS and Software Engineering student here to find a programming community, join contests, and make data structures a living, breathing part of their education — not just a chapter to memorize before the final exam."
+            },
+            {
+              "type": "Heading",
+              "title": "Final Thought"
+            },
+            {
+              "type": "Text",
+              "text": "The IDPC Logic Battle where I placed second runner-up was not won on cleverness alone. It was won on preparation — on having spent months building familiarity with the right tools. Data structures were those tools."
+            },
+            {
+              "type": "Text",
+              "text": "Learn them early. Learn them well. Your future self, staring down a hard problem with a deadline looming, will thank you."
+            }
+          ],
+          "text": "Dipankar Sarkar · Programming · 3 min read"
+        },
+        {
+          "title": "More writing",
+          "id": "related",
+          "layout": "Text",
+          "items": [
+            {
+              "type": "Link",
+              "title": "Leading a University Club: What I Learned in My First Year as President of GSEC",
+              "url": "/post-leadership"
+            },
+            {
+              "type": "Link",
+              "title": "How I Balance Academics, Mentorship & Self-Learning Without Burning Out",
+              "url": "/post-balance"
+            },
+            {
+              "type": "Link",
+              "title": "All articles",
+              "url": "/writing"
+            }
+          ],
+          "text": ""
+        }
+      ]
+    },
+    {
+      "label": "How I Balance Academics, Mentorship & Self-Learning Without Burning Out",
+      "slug": "post-balance",
+      "group": "Unlisted",
+      "sections": [
+        {
+          "title": "How I Balance Academics, Mentorship & Self-Learning Without Burning Out",
+          "id": "article",
+          "layout": "Article",
+          "items": [
+            {
+              "type": "Text",
+              "text": "People often ask me how I manage to keep up with my coursework, run a university club, mentor junior students, and still find time for self-directed learning. The honest answer is: I do not always manage it perfectly. But I have found a rhythm that works — most of the time — and I want to share it."
+            },
+            {
+              "type": "Text",
+              "text": "This is not a productivity manifesto. It is not a list of apps or morning routines. It is simply an honest account of how I think about my time and my energy, and what I have learned from the moments when I got it wrong."
+            },
+            {
+              "type": "Heading",
+              "title": "Start With What Cannot Move"
+            },
+            {
+              "type": "Text",
+              "text": "Every week, I begin by identifying the immovable commitments: classes, scheduled club meetings, mentorship sessions. These are fixed. Everything else — personal study, project work, certificate courses, rest — gets scheduled around them."
+            },
+            {
+              "type": "Text",
+              "text": "This sounds obvious, but most students do the opposite. They treat their academic schedule as the skeleton and everything else as optional extras. Then the extras never happen, and when they do, they happen at the expense of sleep or health."
+            },
+            {
+              "type": "Quote",
+              "text": "\"Do not try to manage time. Manage energy. Time is fixed. Energy is renewable.\""
+            },
+            {
+              "type": "Heading",
+              "title": "The Rule of Three"
+            },
+            {
+              "type": "Text",
+              "text": "On any given day, I choose three things that must be done. Not ten. Not fifteen. Three. If I accomplish those three things — even if nothing else gets done — the day counts as a success. This single habit has done more for my consistency than any productivity system I have tried."
+            },
+            {
+              "type": "Text",
+              "text": "The key is that at least one of the three must advance my long-term goals, not just clear my inbox. Completing a course module, writing a section of a project, reviewing notes from a mentorship session. The daily grind is necessary, but so is forward movement on things that matter in five years."
+            },
+            {
+              "type": "Heading",
+              "title": "How I Approach Mentorship Without Losing My Own Time"
+            },
+            {
+              "type": "Text",
+              "text": "Mentoring juniors is one of the most rewarding things I do, but it can also be one of the most time-consuming if I am not careful. Early on, I would respond to every question the moment it came in. That fragmented my focus constantly."
+            },
+            {
+              "type": "Text",
+              "text": "Now I have office-hour style availability — certain times each week when I am fully present and responsive for mentees. Outside of those times, I batch my replies. This actually made me a better mentor, not a worse one. When I am focused during those sessions, I am more thoughtful and more helpful than I was when I was perpetually half-distracted."
+            },
+            {
+              "type": "Heading",
+              "title": "Self-Learning: Small and Consistent Beats Large and Occasional"
+            },
+            {
+              "type": "Text",
+              "text": "I have tried to commit to online courses with ambitious study plans — four hours every weekend, covering two or three modules at once. Almost without exception, those plans collapsed within two weeks. Life intervenes. Motivation fades. The gap between sessions grows until the course is effectively abandoned."
+            },
+            {
+              "type": "Text",
+              "text": "What actually works for me is fifteen to thirty minutes every weekday, without exception. Even on the days when I am exhausted and nothing sticks, the habit remains intact. On good days, thirty minutes becomes an hour. The consistency of the habit creates space for those good days to happen."
+            },
+            {
+              "type": "Text",
+              "text": "I currently have certificates from Udemy, Coursera, W3Topper, and others — not because I was spectacularly disciplined, but because I kept showing up in small increments, day after day."
+            },
+            {
+              "type": "Heading",
+              "title": "On Rest and the Myth of Hustle Culture"
+            },
+            {
+              "type": "Text",
+              "text": "There is a version of ambition that treats sleep as laziness and weekends as wasted opportunity. I have seen peers burn through their first year of university in a blaze of productivity — and then disappear from academic life entirely, hollowed out and exhausted."
+            },
+            {
+              "type": "Text",
+              "text": "Rest is not a reward for work. It is a prerequisite for it. I take Sunday mornings completely offline — no messages, no study, no planning. Just family, food, and whatever I feel like. That boundary is non-negotiable. It makes the rest of the week sustainable."
+            },
+            {
+              "type": "Heading",
+              "title": "The One Question That Changed Everything"
+            },
+            {
+              "type": "Text",
+              "text": "When I feel overwhelmed — pulled in too many directions, behind on too many things — I ask myself one question: \"What is the one thing that, if I do it today, makes everything else easier or unnecessary?\""
+            },
+            {
+              "type": "Text",
+              "text": "That question cuts through the noise. It forces clarity. And almost always, the answer is something I had been avoiding, not something I had forgotten. Addressing it directly creates momentum that carries through the rest of the day."
+            },
+            {
+              "type": "Heading",
+              "title": "Final Thought"
+            },
+            {
+              "type": "Text",
+              "text": "Balance is not a destination. It is a practice. Some weeks I am ahead on everything; other weeks I am barely keeping up. The goal is not to be perfectly balanced at every moment — that is an illusion. The goal is to build a life where, over time, the things that matter most get the attention they deserve."
+            },
+            {
+              "type": "Text",
+              "text": "If you are a student trying to do too much and wondering if it is sustainable — it is, with the right habits. Start small, protect your energy, and be honest with yourself about what actually matters."
+            }
+          ],
+          "text": "Dipankar Sarkar · Student life · 4 min read"
+        },
+        {
+          "title": "More writing",
+          "id": "related",
+          "layout": "Text",
+          "items": [
+            {
+              "type": "Link",
+              "title": "Leading a University Club: What I Learned in My First Year as President of GSEC",
+              "url": "/post-leadership"
+            },
+            {
+              "type": "Link",
+              "title": "Why Every CS Student Should Learn Data Structures Early",
+              "url": "/post-datastructures"
+            },
+            {
+              "type": "Link",
+              "title": "All articles",
+              "url": "/writing"
+            }
+          ],
+          "text": ""
+        }
+      ]
+    },
+    {
+      "label": "Course materials",
+      "slug": "course-materials",
+      "group": "Unlisted",
+      "sections": [
+        {
+          "title": "Course materials",
+          "id": "overview",
+          "layout": "Text",
+          "items": [
+            {
+              "type": "Link",
+              "title": "C / C++ Basics",
+              "url": "#programming"
+            },
+            {
+              "type": "Link",
+              "title": "MySQL & Normalization",
+              "url": "#databases"
+            },
+            {
+              "type": "Link",
+              "title": "Java OOP",
+              "url": "#java"
+            },
+            {
+              "type": "Link",
+              "title": "System Analysis",
+              "url": "#analysis"
+            }
+          ],
+          "text": "Short notes and practice questions for students working through programming, database design and systems analysis."
+        },
+        {
+          "title": "C / C++ Basics",
+          "id": "programming",
+          "layout": "Rows",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Structured Programming in C — Study Notes",
+              "label": "Lecture Notes",
+              "text": "Core syntax, control flow, functions, arrays, and pointers, explained with worked examples.",
+              "detail": "An array of five scores has indices 0 through 4. To compute the mean, start a total at zero and add scores[i] while i < 5. Divide by 5.0 so the result keeps its decimal part. A function that takes the array also needs its length because an array parameter is treated as a pointer.",
+              "more": "Study note"
+            },
+            {
+              "type": "Entry",
+              "title": "C Programming — Twisted Practice Questions",
+              "label": "Practice Set",
+              "text": "Scenario-based and debug-style questions designed to build real conceptual understanding, not memorization.",
+              "detail": "An array contains 5, 8 and 2. A loop starts at i = 0 and continues while i <= 3. Which access is invalid?\n\nThe final access, scores[3], is outside the array. Use i < 3. The corrected sum is 15.",
+              "more": "Practice & explanation"
+            },
+            {
+              "type": "Entry",
+              "title": "C/C++ Fundamentals Walkthrough",
+              "label": "Video Tutorial",
+              "text": "Recorded mentorship sessions covering common beginner pitfalls in C and C++.",
+              "detail": "Try tracing a loop by hand. Make a column for the index, the current value and the running total. Predict each value before running your code.",
+              "more": "Study note",
+              "url": "https://youtube.com/@DIPUSWE",
+              "link": "Visit YouTube channel"
+            }
+          ],
+          "text": ""
+        },
+        {
+          "title": "MySQL & Normalization",
+          "id": "databases",
+          "layout": "Rows",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "DBMS & SQL — Structured Guide",
+              "label": "Database Guide",
+              "text": "ER modeling, keys, joins, and query design, building up to normal forms step by step.",
+              "detail": "For a library database, give each reader a unique reader_id. A loans table can reference that key. To include readers who have never borrowed a book, start from readers and LEFT JOIN loans on reader_id.",
+              "more": "Study note"
+            },
+            {
+              "type": "Entry",
+              "title": "Data Normalization Explained (1NF–BCNF)",
+              "label": "Guide",
+              "text": "A walkthrough of normalization with worked examples, from first normal form through BCNF.",
+              "detail": "First normal form uses atomic values. Second normal form removes partial dependencies of non-key attributes on candidate keys. Third normal form also addresses transitive dependencies. In BCNF, every determinant of a nontrivial functional dependency is a superkey.\n\nFor example, if course_id determines course_title, store the title in Courses rather than repeating it for every student in Enrolments.",
+              "more": "Study note"
+            },
+            {
+              "type": "Entry",
+              "title": "SQL Query Practice — Output & Debug Style",
+              "label": "Practice Set",
+              "text": "Query-writing and query-output prediction questions mirroring real exam formats.",
+              "detail": "What happens to readers without loans in this query?\n\nSELECT r.id, COUNT(l.id) FROM readers r LEFT JOIN loans l ON r.id = l.reader_id GROUP BY r.id\n\nThey appear with a count of zero. COUNT(*) would count the unmatched row as one. This example assumes l.id is a non-null key.",
+              "more": "Practice & explanation"
+            }
+          ],
+          "text": ""
+        },
+        {
+          "title": "Java OOP",
+          "id": "java",
+          "layout": "Rows",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "OOP Concepts — Classes to Design Patterns",
+              "label": "Lecture Notes",
+              "text": "Encapsulation, inheritance, polymorphism, and abstraction, with common design pattern examples.",
+              "detail": "Think of a notification service that accepts a Sender interface. EmailSender and SmsSender implement send differently. The service can use either implementation without knowing its delivery details. This is a small example of the Strategy pattern.",
+              "more": "Study note"
+            },
+            {
+              "type": "Entry",
+              "title": "Java OOP — Code Output Questions",
+              "label": "Practice Set",
+              "text": "Predict-the-output and find-the-bug questions built around inheritance and polymorphism edge cases.",
+              "detail": "Animal a = new Dog(); a.speak();\n\nIf Dog overrides the instance method speak(), the Dog implementation runs. The declared type limits what methods can be called, while the runtime object selects the overridden implementation.",
+              "more": "Practice & explanation"
+            },
+            {
+              "type": "Entry",
+              "title": "Java OOP Mentorship Sessions",
+              "label": "Video Tutorial",
+              "text": "Recorded sessions from Mentorship Program 260 & 261 covering Java OOP fundamentals.",
+              "detail": "Before watching, write a class with one private field and a constructor. Then explain why direct access to the field might allow invalid values.",
+              "more": "Study note",
+              "url": "https://youtube.com/@DIPUSWE",
+              "link": "Visit YouTube channel"
+            }
+          ],
+          "text": ""
+        },
+        {
+          "title": "System Analysis",
+          "id": "analysis",
+          "layout": "Rows",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Data Flow Diagrams (DFD) — Levels 0 to 2",
+              "label": "Lecture Notes",
+              "text": "Context diagrams, decomposition, and common mistakes to avoid when modeling a system.",
+              "detail": "Begin with one process representing the whole system and label the flows to and from external entities. Decompose the process into smaller ones. At every level, check that the incoming and outgoing flows still match the parent process.",
+              "more": "Study note"
+            },
+            {
+              "type": "Entry",
+              "title": "System Analysis — Scenario-Based Questions",
+              "label": "Practice Set",
+              "text": "Applied case studies for practicing requirements gathering and DFD construction.",
+              "detail": "A student submits a course request. The system checks prerequisites and returns a decision. What should the diagram include?\n\nShow the student as an external entity, the request and decision as flows, and the validation process reading from academic records. The student should not connect directly to the data store.",
+              "more": "Practice & explanation"
+            }
+          ],
+          "text": ""
+        },
+        {
+          "title": "More resources",
+          "id": "more",
+          "layout": "Text",
+          "items": [
+            {
+              "type": "Link",
+              "title": "Student mentorship",
+              "url": "/mentorship"
+            },
+            {
+              "type": "Link",
+              "title": "Writing & resources",
+              "url": "/writing"
+            }
+          ],
+          "text": ""
+        }
+      ]
+    },
+    {
+      "label": "Curriculum vitae",
+      "slug": "cv",
+      "group": "Unlisted",
+      "sections": [
+        {
+          "layout": "CV",
+          "id": "cv",
+          "title": "Curriculum vitae",
+          "items": [],
+          "text": "Print or save PDF"
+        }
+      ]
+    }
+  ],
+  "logo": "/ds.png",
+  "menu": "Explore",
+  "version": "4.0.0"
+}
