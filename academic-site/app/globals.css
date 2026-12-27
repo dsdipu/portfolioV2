@@ -46,3 +46,18 @@ nav{gap:20px 35px;font-weight:600}.contactLink{display:flex;align-items:center;g
 @media(max-width:359px){.actions .Button svg{display:none}.actions .Social{height:40px!important}.actions .Button,.actions .Link{padding:0 8px}.site .feature-links{gap:10px}.site .feature-links .Link svg{display:none}#contact .Link{padding:10px 8px;font-size:.88rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 @media print{.theme,.backtop,.contactForm{display:none}}
+@media screen{
+ .site>header{position:sticky;top:0;z-index:50;box-shadow:0 3px 14px #081e3d08}
+ .site main [id]{scroll-margin-top:98px}
+ .studio .site>header{z-index:4;top:74px}
+ .site.night .brand img{filter:brightness(1.35)}
+}
+@media(max-width:850px){
+ .site main [id]{scroll-margin-top:82px}
+ .site nav.open{max-height:calc(100dvh - 74px);overscroll-behavior:contain;overflow:auto}
+ .studio .site>header{position:relative;top:auto}
+}
+.signin{min-height:100dvh;background:linear-gradient(135deg,#fafcff,#e4efff);display:grid;place-items:center;padding:20px;--heading:DM,sans-serif}
+.signin main{background:white;border-radius:20px;box-shadow:0 16px 50px #1d409414;border:1px solid #dae5f4;padding:clamp(22px,5vw,38px);width:min(100%,426px)}
+.signin h1{font-size:2rem;margin:16px 0 10px}.signin p{color:#465973}.signin label{display:block;font-weight:600;margin:16px 0}.signin input{margin-top:5px;display:block;width:100%;border-radius:8px;border:1px solid #b5c7de;padding:11px;font-size:1rem}
+.signin button,.signin a.localOpen{display:block;text-align:center;background:#185ada;color:white;border-radius:9px;padding:12px 14px;margin:20px 0;width:100%;font-weight:600}.signin a{color:#185ada}.signin [role=alert]{color:#af2222}.bar form{margin:0}

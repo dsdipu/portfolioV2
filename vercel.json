@@ -7,11 +7,6 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/admin",
-      "destination": "https://dipankar-sarkar-research.softhoneysuckle2048.chatgpt.site/admin",
-      "permanent": false
-    },
-    {
       "source": "/pages/blog",
       "destination": "/writing",
       "permanent": true
