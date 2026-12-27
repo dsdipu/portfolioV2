@@ -7,7 +7,7 @@ const slugify=(s:string)=>s.toLowerCase().replace(/[^a-z0-9-]+/g,'-')
 const layouts=['Profile','Columns','Rows','Text','Gallery','Article','CV','Featured'],types=['Topic','Entry','Text','Image','Button','Link','Social','Divider','Heading','Quote']
 const icons=['','File','Network','Layers','Book','Code','Globe','Education','Mail','Github','Linkedin','WhatsApp']
 const names:any={menu:"Dropdown name",category:"Gallery category",group:"Navigation placement",nav:'Navigation link label (optional)',id:'Section ID',title:'Title',more:'Expand label',alt:'Image description',detail:'Expandable text',link:'Link label',label:'Label',image:'Image URL',url:'Destination URL',slug:'Page URL',type:'Element',admin:'Admin link label'}
-export default function Editor({initial,githubReady,localMode=false}:{initial:any,githubReady:boolean,localMode?:boolean}){
+export default function Editor({initial,githubReady,localMode=false,online}:{initial:any,githubReady:boolean,localMode?:boolean,online?:any}){
  const [c,set]=useState<any>(initial.content),[id,version]=useState(initial.id),[n,page]=useState(0),[status,note]=useState(initial.live?(localMode?'Local version':'Published'):'Draft'),[preview,show]=useState(false),[busy,lock]=useState(false),[history,list]=useState<any[]>([]),[dirty,mark]=useState(false)
  const p=c.pages[n],api='/api/content'
  useEffect(()=>{function warn(e:BeforeUnloadEvent){if(dirty)e.preventDefault()}window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn)},[dirty])
@@ -59,6 +59,16 @@ export default function Editor({initial,githubReady,localMode=false}:{initial:an
  if((q===c.pages[0]&&q.slug!=='')||!q.label||slugs.has(q.slug)||(q!==c.pages[0]&&!/^[a-z0-9-]+$/.test(q.slug))||new Set(q.sections.map((s:any)=>s.id)).size!==q.sections.length||q.sections.some((s:any)=>!s.id))return note('Check labels, unique page URLs and section IDs')
  slugs.add(q.slug)
  }
+ if(online){
+  if(live&&!confirm('Publish to the public GitHub repository and deploy? Hidden entries will also be in the repository.'))return
+  lock(true);note(live?'Publishing…':'Saving…')
+  try{
+   const result=await online.save(c,id,live)
+   if(live){version(result.id);set(result.content);list([])}
+   mark(false);note(!live?'Draft saved in this browser':result.unchanged?'Already up to date':'Saved to GitHub. Vercel deployment pending.')
+  }catch(e:any){note(e.message||'Save failed.')}finally{lock(false)}
+  return
+ }
  lock(true)
  try{const r=await fetch(api,{method:'POST',headers:{'x-editor':'1','Content-Type':'application/json'},body:JSON.stringify({content:c,id,live})})
  if(r.status===409)return note('Another tab saved changes. Export yours before refreshing.')
@@ -69,6 +79,13 @@ export default function Editor({initial,githubReady,localMode=false}:{initial:an
  }
  async function upload(o:any,k:string,file?:File){
  if(!file)return
+ if(online){
+  if(file.size>2500000)return note('Choose a file under 2.5 MB.')
+  const reader=new FileReader()
+  reader.onload=()=>{o[k]=reader.result;change()}
+  reader.onerror=()=>note('Cannot read file.')
+  reader.readAsDataURL(file);return
+ }
  if(file.size>1e7)return note('Choose a file under 10 MB')
  lock(true)
  try{const r=await fetch(api,{method:'POST',headers:{'x-editor':'1'},body:file});if(!r.ok)throw Error()
@@ -89,12 +106,16 @@ export default function Editor({initial,githubReady,localMode=false}:{initial:an
  <button onClick={()=>{a.hidden=!a.hidden;change()}}>{a.hidden?<EyeOff/>:<Eye/>}{a.hidden?'Hidden':'Visible'}</button>
  <button title="Delete" onClick={()=>{if(confirm('Remove this item?')){arr.splice(i,1);if(pages)page(0);change()}}}><Trash2/></button></div>
  }
- async function load(num?:number){
+ async function load(num?:any){
+ if(online){
+  try{const result=await online.history(num);if(num)replace(result.content);else list(result)}
+  catch{note('Unable to load GitHub history.')}return
+ }
  try{if(num===0)return replace(base)
  const result:any=await(await fetch(api+(num?'?id='+num:''))).json()
  if(num)replace(result.content);else list([...result,{id:0}])}catch{note('Unable to load history')}
  }
- return <div className="studio"><div className="bar"><strong>Portfolio studio</strong><span role="status">{status}</span><button onClick={()=>show(!preview)}>{preview?'Edit':'Preview'}</button><button disabled={busy} onClick={()=>save(false)}>Save draft</button><button className="primary" disabled={busy} onClick={()=>save(true)}>{localMode?'Build locally':'Publish'}</button><a href="/" target="_blank">{localMode?'Local preview':'View site'}</a>{localMode&&<form method="post" action="/logout"><button type="submit">Sign out</button></form>}</div>
+ return <div className="studio"><div className="bar"><strong>Portfolio studio</strong><span role="status">{status}</span><button onClick={()=>show(!preview)}>{preview?'Edit':'Preview'}</button><button disabled={busy} onClick={()=>save(false)}>Save draft</button><button className="primary" disabled={busy} onClick={()=>save(true)}>{localMode?'Build locally':'Publish'}</button><a href="/" target="_blank">{localMode?'Local preview':'View site'}</a>{online&&<button onClick={async()=>{try{await online.logout()}catch{note('Sign out failed. Retry.')}}}>Sign out</button>}{localMode&&<form method="post" action="/logout"><button type="submit">Sign out</button></form>}</div>
  {preview?<Site c={c} index={n}/>:<div className="desk"><fieldset disabled={busy}><details><summary>Site settings</summary>{['name','brand','logo','menu','title','description','accent','background','footer','version','admin'].map(k=>field(c,k))}{field(c,'font',['Serif','Sans'])}</details>
  <details><summary>History & backups</summary>
  <button onClick={()=>load()}>Load history</button>{history.map(v=><button key={v.id} onClick={()=>load(v.id)}>{v.id?'Restore '+(v.live?'published':'draft')+' · '+new Date(v.stamp).toLocaleString():'Restore original'}</button>)}
@@ -102,7 +123,10 @@ export default function Editor({initial,githubReady,localMode=false}:{initial:an
  <a download="content.json" href={'data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(c,null,2))}>Export content.json</a>
  <label>Import content<input type="file" accept=".json" onChange={async e=>{try{replace(JSON.parse(await e.target.files![0].text()))}catch{note('Invalid backup')}}}/></label>
  <p>Import a previous app/content.json to restore it. Review before publishing.</p></details>
- {localMode?<details><summary>Local publishing</summary><p>Drafts stay on this device. Build locally updates the project files and local preview. Only a release through GitHub changes the public site.</p><a href="https://github.com/dsdipu/portfolioV2/commits/main/" target="_blank" rel="noreferrer">Release history</a></details>:<> <details><summary>GitHub versions</summary><p>Publishing backs up code and published content to the public research-portfolio branch when configured. Drafts stay private. Media uploads stay in Sites storage.</p>{githubReady?<button onClick={()=>sync()}>Back up published site now</button>:<p>GitHub auto-backup is off. Publishing updates Sites. Vercel uses the released GitHub version.</p>}<a href="https://github.com/dsdipu/portfolioV2/commits/main/" target="_blank">Release history</a><p>To enable automatic backups, configure the Sites secret PORTFOLIO_GITHUB_TOKEN with Contents read and write access restricted to dsdipu/portfolioV2.</p></details>
+ {online?<details open><summary>Online publishing</summary>
+ <p>Save draft keeps an encrypted copy in this browser. Publish commits to public GitHub and starts a Vercel deployment. Hidden items remain in Git history.</p>
+ <button onClick={async()=>{try{const saved=await online.restore();if(saved)replace(saved)}catch{note('No readable draft in this browser.')}}}>Restore browser draft</button>
+ <a href="https://github.com/dsdipu/portfolioV2/commits/main/" target="_blank" rel="noreferrer">Release history</a></details>:localMode?<details><summary>Local publishing</summary><p>Drafts stay on this device. Build locally updates the project files and local preview. Only a release through GitHub changes the public site.</p><a href="https://github.com/dsdipu/portfolioV2/commits/main/" target="_blank" rel="noreferrer">Release history</a></details>:<> <details><summary>GitHub versions</summary><p>Publishing backs up code and published content to the public research-portfolio branch when configured. Drafts stay private. Media uploads stay in Sites storage.</p>{githubReady?<button onClick={()=>sync()}>Back up published site now</button>:<p>GitHub auto-backup is off. Publishing updates Sites. Vercel uses the released GitHub version.</p>}<a href="https://github.com/dsdipu/portfolioV2/commits/main/" target="_blank">Release history</a><p>To enable automatic backups, configure the Sites secret PORTFOLIO_GITHUB_TOKEN with Contents read and write access restricted to dsdipu/portfolioV2.</p></details>
  <button onClick={backup}>Download GitHub ZIP</button><p>Includes current edits, code, media and GitHub instructions in GITHUB.md.</p>
 </>}
  <h3>Pages</h3>{c.pages.map((q:any,j:number)=><button className={j===n?'primary':''} key={j} onClick={()=>page(j)}>{q.label||'Untitled'} {q.hidden?'(hidden)':''}</button>)}

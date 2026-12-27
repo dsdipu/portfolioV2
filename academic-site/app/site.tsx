@@ -9,7 +9,7 @@ function Icon({name}:{name:string}){
  if(name==='Github'||name==='Linkedin')return <svg aria-hidden viewBox="0 0 24 24" fill="currentColor">{name==='Github'?<path d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.7-.3-5.4-1.3-5.4-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.3 1.2a11 11 0 0 1 6 0c2.3-1.6 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.4 5.8.5.4.9 1.1.9 2.2v3.2c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7"/>:<path fillRule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2M4.3 9v10.7h3.2V9zm1.6-5.4a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8M10 9v10.7h3.3V14c0-3.2 3.7-3.3 3.7 0v5.7h3.3v-6.6c0-5.6-5.4-5.1-7.1-2.8V9z"/>}</svg>
  return null
 }
-function safe(url=''){return /^(https?:\/\/|mailto:|tel:|#|\/(?!\/))/i.test(url)?url:undefined}
+function safe(url=''){if(/^data:(image\/(jpeg|png|webp|gif)|application\/pdf);base64,/i.test(url))return url;return /^(https?:\/\/|mailto:|tel:|#|\/(?!\/))/i.test(url)?url:undefined}
 function block(b:any,i:number){
  if(b.hidden)return null
  const icon=<Icon name={b.icon}/>

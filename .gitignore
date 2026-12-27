@@ -7,3 +7,4 @@ node_modules/
 *.tmp
 *.tsbuildinfo
 academic-site/snapshot.json
+dist/
