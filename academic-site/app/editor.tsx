@@ -4,7 +4,7 @@ import Site from './site'
 import base from './content.json'
 import {ChevronUp,ChevronDown,Copy,Trash2,Eye,EyeOff} from 'lucide-react'
 const slugify=(s:string)=>s.toLowerCase().replace(/[^a-z0-9-]+/g,'-')
-const layouts=['Profile','Columns','Rows','Text','Gallery','Article','CV'],types=['Topic','Entry','Text','Image','Button','Link','Social','Divider','Heading','Quote']
+const layouts=['Profile','Columns','Rows','Text','Gallery','Article','CV','Featured'],types=['Topic','Entry','Text','Image','Button','Link','Social','Divider','Heading','Quote']
 const icons=['','File','Network','Layers','Book','Code','Globe','Education','Mail','Github','Linkedin','WhatsApp']
 const names:any={menu:"Dropdown name",category:"Gallery category",group:"Navigation placement",nav:'Navigation link label (optional)',id:'Section ID',title:'Title',more:'Expand label',alt:'Image description',detail:'Expandable text',link:'Link label',label:'Label',image:'Image URL',url:'Destination URL',slug:'Page URL',type:'Element',admin:'Admin link label'}
 export default function Editor({initial,githubReady}:{initial:any,githubReady:boolean}){
@@ -108,8 +108,8 @@ export default function Editor({initial,githubReady}:{initial:any,githubReady:bo
  <button onClick={()=>{page(c.pages.length);c.pages.push({slug:'page-'+Date.now(),label:'New page',sections:[]});change()}}>+ New page</button>
  </fieldset><fieldset key={n} disabled={busy}><h3>{p.label}</h3>{n>0&&controls(c.pages,n)}{field(p,'label')}{n>0&&field(p,'slug')}{n>0&&field(p,'group',['','Explore','Unlisted'])}
  <h3>Sections</h3>{p.sections.map((s:any,i:number)=><details key={i}><summary>{s.title||s.layout} {s.hidden?'(hidden)':''}</summary>{controls(p.sections,i)}{field(s,'layout',layouts)}
- {['title','id','nav',...(s.layout==='Profile'?['label','subtitle','location','image','alt']:[]),'text'].map(k=>field(s,k))}
- <h3>Elements</h3>{s.items.map((b:any,j:number)=><details key={j}><summary>{b.title||b.type} {b.hidden?'(hidden)':''}</summary>{controls(s.items,j)}{field(b,'type',types)}{b.type!=='Divider'&&<>{field(b,'title')}{field(b,'icon',icons)}{(!['Button','Link','Social'].includes(b.type))&&['label','text','detail','more','image','alt','link',...(s.layout==='Gallery'?['category']:[])].map(k=>field(b,k))}{field(b,'url')}</>}</details>)}
+ {['title','id','nav',...(s.layout==='Profile'?['label','subtitle','location','image','alt']:s.layout==='Featured'?['label','subtitle','image','alt']:[]),'text'].map(k=>field(s,k))}
+  {s.id==='contact'&&<><button onClick={()=>{s.formEnabled=!s.formEnabled;change()}}>{s.formEnabled?'Hide contact form':'Show contact form'}</button>{s.formEnabled&&field(s,'formTitle')}</>}<h3>Elements</h3>{s.items.map((b:any,j:number)=><details key={j}><summary>{b.title||b.type} {b.hidden?'(hidden)':''}</summary>{controls(s.items,j)}{field(b,'type',types)}{b.type!=='Divider'&&<>{field(b,'title')}{field(b,'icon',icons)}{(!['Button','Link','Social'].includes(b.type))&&['label','text','detail','more','image','alt','link',...(s.layout==='Gallery'?['category']:[])].map(k=>field(b,k))}{field(b,'url')}</>}</details>)}
  <button onClick={()=>{s.items.push({type:s.layout==='Gallery'?'Entry':'Text',title:'New element'});change()}}>+ Add element</button></details>)}
  <button className="primary" onClick={()=>{p.sections.push({layout:'Text',id:'section-'+Date.now(),title:'New section',items:[]});change()}}>+ Add section</button></fieldset></div>}</div>
 }

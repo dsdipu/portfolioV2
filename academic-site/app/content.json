@@ -136,7 +136,9 @@
               "icon": "WhatsApp",
               "url": "https://wa.me/mr_sarkar2.0"
             }
-          ]
+          ],
+          "formTitle": "Write a message",
+          "formEnabled": true
         }
       ]
     },
@@ -146,22 +148,32 @@
       "group": "",
       "sections": [
         {
-          "id": "overview",
-          "title": "Software projects",
+          "layout": "Featured",
+          "label": "Featured project",
+          "id": "mentralink",
+          "title": "MentraLink",
+          "subtitle": "React · Express · MongoDB",
+          "text": "I built MentraLink for software engineering students, mentors and administrators. Students can find their sessions and feedback, while mentors manage groups, record attendance and evaluate progress.",
+          "image": "/mentralink.png",
+          "alt": "MentraLink homepage for software engineering mentorship",
           "items": [
             {
+              "type": "Button",
+              "title": "Live project",
+              "icon": "Globe",
+              "url": "https://mentra-link.vercel.app/"
+            },
+            {
               "type": "Link",
-              "title": "GitHub profile",
-              "url": "https://github.com/dsdipu",
-              "icon": "Github"
+              "title": "Source code",
+              "icon": "Github",
+              "url": "https://github.com/dsdipu/MentraLink"
             }
-          ],
-          "layout": "Text",
-          "text": "I’ve worked on desktop and web applications, from a restaurant billing system to a database-backed hostel management tool."
+          ]
         },
         {
           "id": "work",
-          "title": "Applications & websites",
+          "title": "More projects",
           "items": [
             {
               "type": "Entry",
@@ -196,9 +208,9 @@
             {
               "type": "Entry",
               "title": "Personal academic portfolio",
-              "label": "HTML · CSS · JavaScript",
-              "text": "A responsive site for my academic background, projects and achievements.",
-              "url": "https://github.com/dsdipu/portfolio",
+              "label": "React · TypeScript · CSS",
+              "text": "My academic portfolio brings together software projects, research interests and teaching resources.",
+              "url": "https://github.com/dsdipu/portfolioV2",
               "link": "View repository",
               "image": "/records/portfolio.png",
               "alt": "Personal academic portfolio interface"
@@ -1471,5 +1483,5 @@
   ],
   "logo": "/ds.png",
   "menu": "Explore",
-  "version": "4.0.0"
+  "version": "4.1.0"
 }
