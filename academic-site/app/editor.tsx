@@ -4,10 +4,10 @@ import Site from './site'
 import base from './content.json'
 import {ChevronUp,ChevronDown,Copy,Trash2,Eye,EyeOff} from 'lucide-react'
 const slugify=(s:string)=>s.toLowerCase().replace(/[^a-z0-9-]+/g,'-')
-const layouts=['Profile','Columns','Rows','Text','Gallery'],types=['Topic','Entry','Text','Image','Button','Link','Social','Divider']
-const icons=['','File','Network','Layers','Book','Code','Globe','Education','Mail','Github','Linkedin']
+const layouts=['Profile','Columns','Rows','Text','Gallery','Article','CV'],types=['Topic','Entry','Text','Image','Button','Link','Social','Divider','Heading','Quote']
+const icons=['','File','Network','Layers','Book','Code','Globe','Education','Mail','Github','Linkedin','WhatsApp']
 const names:any={menu:"Dropdown name",category:"Gallery category",group:"Navigation placement",nav:'Navigation link label (optional)',id:'Section ID',title:'Title',more:'Expand label',alt:'Image description',detail:'Expandable text',link:'Link label',label:'Label',image:'Image URL',url:'Destination URL',slug:'Page URL',type:'Element',admin:'Admin link label'}
-export default function Editor({initial}:{initial:any}){
+export default function Editor({initial,githubReady}:{initial:any,githubReady:boolean}){
  const [c,set]=useState<any>(initial.content),[id,version]=useState(initial.id),[n,page]=useState(0),[status,note]=useState(initial.live?'Published':'Draft'),[preview,show]=useState(false),[busy,lock]=useState(false),[history,list]=useState<any[]>([]),[dirty,mark]=useState(false)
  const p=c.pages[n],api='/api/content'
  useEffect(()=>{function warn(e:BeforeUnloadEvent){if(dirty)e.preventDefault()}window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn)},[dirty])
@@ -54,7 +54,7 @@ export default function Editor({initial}:{initial:any}){
  }catch{note(label+'GitHub backup failed. Retry from the dashboard.')}finally{lock(false)}
  }
  async function save(live:boolean){
- const slugs=new Set(['admin','api','media','signin-with-chatgpt','signout-with-chatgpt','callback'])
+ const slugs=new Set(['admin','api','media','records','live-content','index','404','signin-with-chatgpt','signout-with-chatgpt','callback'])
  for(const q of c.pages){
  if(!q.label||slugs.has(q.slug)||(q!==c.pages[0]&&!/^[a-z0-9-]+$/.test(q.slug))||new Set(q.sections.map((s:any)=>s.id)).size!==q.sections.length||q.sections.some((s:any)=>!s.id))return note('Check labels, unique page URLs and section IDs')
  slugs.add(q.slug)
@@ -64,7 +64,7 @@ export default function Editor({initial}:{initial:any}){
  if(r.status===409)return note('Another tab saved changes. Export yours before refreshing.')
  if(!r.ok)throw Error()
  version((await r.json() as {id:number}).id);mark(false);note(live?'Published':'Draft saved');list([])
- if(live)await sync(true)
+ if(live && githubReady)await sync(true)
  }catch{note('Save failed. Check your connection and sign-in.')}finally{lock(false)}
  }
  async function upload(o:any,k:string,file?:File){
@@ -95,18 +95,18 @@ export default function Editor({initial}:{initial:any}){
  if(num)replace(result.content);else list([...result,{id:0}])}catch{note('Unable to load history')}
  }
  return <div className="studio"><div className="bar"><strong>Portfolio studio</strong><span role="status">{status}</span><button onClick={()=>show(!preview)}>{preview?'Edit':'Preview'}</button><button disabled={busy} onClick={()=>save(false)}>Save draft</button><button className="primary" disabled={busy} onClick={()=>save(true)}>Publish</button><a href="/" target="_blank">View site</a></div>
- {preview?<Site c={c} index={n}/>:<div className="desk"><fieldset disabled={busy}><details><summary>Site settings</summary>{['name','brand','logo','menu','title','description','accent','background','footer','admin'].map(k=>field(c,k))}{field(c,'font',['Serif','Sans'])}</details>
+ {preview?<Site c={c} index={n}/>:<div className="desk"><fieldset disabled={busy}><details><summary>Site settings</summary>{['name','brand','logo','menu','title','description','accent','background','footer','version','admin'].map(k=>field(c,k))}{field(c,'font',['Serif','Sans'])}</details>
  <details><summary>History & backups</summary>
  <button onClick={()=>load()}>Load history</button>{history.map(v=><button key={v.id} onClick={()=>load(v.id)}>{v.id?'Restore '+(v.live?'published':'draft')+' · '+new Date(v.stamp).toLocaleString():'Restore original'}</button>)}
  <p>Review a restored version before publishing it.</p>
  <a download="content.json" href={'data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(c,null,2))}>Export content.json</a>
  <label>Import content<input type="file" accept=".json" onChange={async e=>{try{replace(JSON.parse(await e.target.files![0].text()))}catch{note('Invalid backup')}}}/></label>
  <p>Import a previous app/content.json to restore it. Review before publishing.</p></details>
- <details><summary>GitHub versions</summary><p>Publishing backs up code and published content to the public research-portfolio branch when configured. Drafts stay private. Media uploads stay in Sites storage.</p><button onClick={()=>sync()}>Back up published site now</button><a href="https://dipankar-sarkar-research.softhoneysuckle2048.chatgpt.site/backups/academic.bundle" download>Download initial branch (.bundle)</a><br/><a href="https://github.com/dsdipu/portfolioV2/tree/e18cd67a7de056a42fd59136194c076d1f48ee3f" target="_blank">Original source</a> · <a href="https://dsdipu.vercel.app/" target="_blank">Original site</a><p>To enable automatic backups, configure the Sites secret PORTFOLIO_GITHUB_TOKEN with Contents read and write access restricted to dsdipu/portfolioV2.</p></details>
+ <details><summary>GitHub versions</summary><p>Publishing backs up code and published content to the public research-portfolio branch when configured. Drafts stay private. Media uploads stay in Sites storage.</p>{githubReady?<button onClick={()=>sync()}>Back up published site now</button>:<p>GitHub auto-backup is off. Publishing updates Sites. Vercel uses the released GitHub version.</p>}<a href="https://github.com/dsdipu/portfolioV2/commits/main/" target="_blank">Release history</a><p>To enable automatic backups, configure the Sites secret PORTFOLIO_GITHUB_TOKEN with Contents read and write access restricted to dsdipu/portfolioV2.</p></details>
  <button onClick={backup}>Download GitHub ZIP</button><p>Includes current edits, code, media and GitHub instructions in GITHUB.md.</p>
  <h3>Pages</h3>{c.pages.map((q:any,j:number)=><button className={j===n?'primary':''} key={j} onClick={()=>page(j)}>{q.label||'Untitled'} {q.hidden?'(hidden)':''}</button>)}
  <button onClick={()=>{page(c.pages.length);c.pages.push({slug:'page-'+Date.now(),label:'New page',sections:[]});change()}}>+ New page</button>
- </fieldset><fieldset key={n} disabled={busy}><h3>{p.label}</h3>{n>0&&controls(c.pages,n)}{field(p,'label')}{n>0&&field(p,'slug')}{n>0&&field(p,'group',['','Explore'])}
+ </fieldset><fieldset key={n} disabled={busy}><h3>{p.label}</h3>{n>0&&controls(c.pages,n)}{field(p,'label')}{n>0&&field(p,'slug')}{n>0&&field(p,'group',['','Explore','Unlisted'])}
  <h3>Sections</h3>{p.sections.map((s:any,i:number)=><details key={i}><summary>{s.title||s.layout} {s.hidden?'(hidden)':''}</summary>{controls(p.sections,i)}{field(s,'layout',layouts)}
  {['title','id','nav',...(s.layout==='Profile'?['label','subtitle','location','image','alt']:[]),'text'].map(k=>field(s,k))}
  <h3>Elements</h3>{s.items.map((b:any,j:number)=><details key={j}><summary>{b.title||b.type} {b.hidden?'(hidden)':''}</summary>{controls(s.items,j)}{field(b,'type',types)}{b.type!=='Divider'&&<>{field(b,'title')}{field(b,'icon',icons)}{(!['Button','Link','Social'].includes(b.type))&&['label','text','detail','more','image','alt','link',...(s.layout==='Gallery'?['category']:[])].map(k=>field(b,k))}{field(b,'url')}</>}</details>)}

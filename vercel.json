@@ -1,0 +1,41 @@
+{
+  "framework": null,
+  "outputDirectory": "web",
+  "buildCommand": "",
+  "installCommand": "",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/admin",
+      "destination": "https://dipankar-sarkar-research.softhoneysuckle2048.chatgpt.site/admin",
+      "permanent": false
+    },
+    {
+      "source": "/pages/blog",
+      "destination": "/writing",
+      "permanent": true
+    },
+    {
+      "source": "/pages/course-materials",
+      "destination": "/course-materials",
+      "permanent": true
+    },
+    {
+      "source": "/pages/cv",
+      "destination": "/cv",
+      "permanent": true
+    },
+    {
+      "source": "/pages/post-:article",
+      "destination": "/post-:article",
+      "permanent": true
+    },
+    {
+      "source": "/cv/updatedCv.pdf",
+      "destination": "/cv",
+      "permanent": true
+    }
+  ],
+  "rewrites": []
+}

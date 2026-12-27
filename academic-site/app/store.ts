@@ -7,8 +7,7 @@ export async function read(publicOnly=true,id=0){
  const row=await (id?stmt.bind(id):stmt).first<{body:string,id:number,live:number}>()
  return row?{content:JSON.parse(row.body),id:row.id,live:row.live}:{content:initial,id:0,live:1}
 }
-export async function allowed(claim=false){
+export async function allowed(){
  const {userId}=await requireChatGPTUser('/admin')
- if(claim)await db().prepare('INSERT OR IGNORE INTO admins(id,uid) VALUES(1,?)').bind(userId).run()
  return (await db().prepare('SELECT uid FROM admins WHERE id=1').first('uid'))===userId
 }
