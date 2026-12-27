@@ -1,0 +1,251 @@
+{
+  "brand": "DS",
+  "name": "Dipankar Sarkar",
+  "title": "Dipankar Sarkar | Software Engineering",
+  "description": "Software engineering undergraduate at Green University of Bangladesh exploring requirements engineering, machine learning and software architecture.",
+  "accent": "#185ada",
+  "background": "#0c203c",
+  "font": "Sans",
+  "footer": "© 2026 Dipankar Sarkar",
+  "admin": "Admin",
+  "pages": [
+    {
+      "label": "About",
+      "slug": "",
+      "sections": [
+        {
+          "layout": "Profile",
+          "title": "Dipankar Sarkar",
+          "label": "Software Engineering Undergraduate",
+          "id": "about",
+          "image": "/waistcoat.webp",
+          "alt": "Dipankar Sarkar",
+          "subtitle": "Green University of Bangladesh",
+          "text": "I’m a third-year software engineering student interested in how developers describe, design and evaluate software. I mentor junior students and lead the Green Software Engineering Club.",
+          "items": [
+            {
+              "type": "Button",
+              "icon": "Mail",
+              "title": "Get in touch",
+              "url": "mailto:mr.sarkar9979@gmail.com"
+            },
+            {
+              "type": "Social",
+              "title": "GitHub",
+              "icon": "Github",
+              "url": "https://github.com/dsdipu"
+            },
+            {
+              "type": "Social",
+              "title": "LinkedIn",
+              "icon": "Linkedin",
+              "url": "https://www.linkedin.com/in/dsdipu/"
+            }
+          ],
+          "location": "Dhaka, Bangladesh"
+        },
+        {
+          "layout": "Columns",
+          "title": "Research interests",
+          "id": "research",
+          "nav": "Research",
+          "items": [
+            {
+              "type": "Topic",
+              "icon": "File",
+              "title": "Requirements engineering",
+              "text": "How can user stories and acceptance criteria make software requirements less ambiguous?",
+              "detail": "My current draft, “Refining User Stories for Clearer Software Requirements,” compares ways of writing user stories and making their acceptance criteria testable.",
+              "more": "Research focus"
+            },
+            {
+              "type": "Topic",
+              "icon": "Network",
+              "title": "Machine learning",
+              "text": "Which features distinguish AI-generated code from human-written code across different models?",
+              "detail": "I’m reading about code classification and how performance changes when a detector encounters code from an unfamiliar model.",
+              "more": "Research focus"
+            },
+            {
+              "type": "Topic",
+              "icon": "Layers",
+              "title": "Software architecture",
+              "text": "When does a growing application benefit from moving beyond a monolithic architecture?",
+              "detail": "I’m interested in the trade-offs between simpler deployment and independent scaling, especially for university systems with brief periods of heavy traffic.",
+              "more": "Research focus"
+            }
+          ]
+        },
+        {
+          "layout": "Rows",
+          "title": "Selected projects",
+          "nav": "Projects",
+          "id": "projects",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Bangla Bhojon",
+              "label": "Java · Swing",
+              "text": "A desktop application for restaurant staff to manage orders and prepare bills.",
+              "url": "https://github.com/dsdipu/bangla-bhojon",
+              "link": "View repository"
+            },
+            {
+              "type": "Entry",
+              "title": "Hostel Management System",
+              "label": "PHP · MySQL",
+              "text": "A web application for managing student accommodation records.",
+              "url": "https://github.com/dsdipu/Hostel-Management-System",
+              "link": "View repository"
+            },
+            {
+              "type": "Entry",
+              "title": "Khuda Lagche",
+              "label": "HTML · Tailwind CSS",
+              "text": "A responsive landing page showcasing Bangladeshi food.",
+              "url": "https://github.com/dsdipu/khuda-lagche",
+              "link": "View repository"
+            }
+          ]
+        },
+        {
+          "layout": "Rows",
+          "title": "Education & experience",
+          "nav": "Experience",
+          "id": "experience",
+          "items": [
+            {
+              "type": "Entry",
+              "label": "2024 – Present",
+              "title": "B.Sc. in Software Engineering",
+              "text": "Green University of Bangladesh · Dean’s Award recipient"
+            },
+            {
+              "type": "Entry",
+              "label": "Green Software Engineering Club",
+              "title": "President",
+              "text": "I organize technical workshops, peer code reviews and student-led learning activities."
+            },
+            {
+              "type": "Entry",
+              "label": "Green University of Bangladesh",
+              "title": "Student mentor",
+              "text": "I’ve mentored two cohorts of junior students in C, Java, database systems and data flow diagrams.",
+              "link": "Explore mentorship",
+              "url": "/mentorship"
+            }
+          ]
+        },
+        {
+          "layout": "Text",
+          "title": "Contact",
+          "nav": "Contact",
+          "id": "contact",
+          "text": "I welcome questions about my projects, research interests and teaching materials.",
+          "items": [
+            {
+              "type": "Link",
+              "title": "mr.sarkar9979@gmail.com",
+              "icon": "Mail",
+              "url": "mailto:mr.sarkar9979@gmail.com"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Mentorship",
+      "slug": "mentorship",
+      "sections": [
+        {
+          "id": "overview",
+          "layout": "Text",
+          "title": "Student mentorship",
+          "text": "At Green University of Bangladesh, I mentored two cohorts of software engineering students. I used everyday situations to help juniors move from understanding a problem to writing code and designing databases.",
+          "items": [
+            {
+              "type": "Link",
+              "title": "Teaching materials",
+              "url": "#resources",
+              "icon": "Book"
+            }
+          ]
+        },
+        {
+          "id": "cohorts",
+          "layout": "Columns",
+          "title": "Mentorship cohorts",
+          "items": [
+            {
+              "type": "Image",
+              "title": "Batch 261",
+              "label": "Spring 2026",
+              "image": "/spring.webp",
+              "alt": "Green University of Bangladesh Spring 2026 mentor announcement for Batch 261"
+            },
+            {
+              "type": "Image",
+              "title": "Batch 260",
+              "label": "Summer 2026",
+              "image": "/summer.png",
+              "alt": "Green University of Bangladesh Summer 2026 mentor announcement for Batch 260"
+            }
+          ]
+        },
+        {
+          "id": "teaching",
+          "layout": "Rows",
+          "title": "What I teach",
+          "text": "One example of my approach is a library lending system. The same problem gives students four ways to think about software.",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Structured programming in C",
+              "text": "Start with a list of borrowed books. Use a loop to check each due date and a condition to count overdue books.",
+              "icon": "Code"
+            },
+            {
+              "type": "Entry",
+              "title": "Object-oriented programming in Java",
+              "text": "Model a book, a reader and a loan as separate objects. Decide which object should track a return date and which should record availability.",
+              "icon": "Layers"
+            },
+            {
+              "type": "Entry",
+              "title": "Database management systems",
+              "text": "Connect books and readers through a loans table. Use keys to keep records consistent, then write a query to find unreturned books.",
+              "icon": "Network"
+            },
+            {
+              "type": "Entry",
+              "title": "Data flow diagrams",
+              "text": "Trace a borrowing request from the reader to the lending process, through the data stores and back to the reader as a confirmation.",
+              "icon": "File"
+            }
+          ]
+        },
+        {
+          "id": "resources",
+          "layout": "Text",
+          "title": "Teaching materials",
+          "text": "Browse my course resource index or visit my YouTube channel for video lessons.",
+          "items": [
+            {
+              "type": "Button",
+              "title": "Course materials",
+              "url": "https://dsdipu.vercel.app/pages/course-materials.html",
+              "icon": "Book"
+            },
+            {
+              "type": "Link",
+              "title": "YouTube",
+              "url": "https://youtube.com/@DIPUSWE",
+              "icon": "Globe"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "logo": "/ds.png"
+}
