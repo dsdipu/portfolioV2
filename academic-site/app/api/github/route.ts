@@ -1,5 +1,6 @@
 import {env} from 'cloudflare:workers'
 import {allowed,read} from '../../store'
+import records from '../../../records.json'
 import source from '../../../snapshot.json'
 export const dynamic='force-dynamic'
 const repo='https://api.github.com/repos/dsdipu/portfolioV2/git/'
@@ -20,7 +21,7 @@ export async function POST(req:Request){
   const base=ref?.object.sha||original
   const parent=await api('commits/'+base)
   const {content,id}=await read()
-  const tree:any[]=[]
+  const tree:any[]=Object.entries(records).map(([file,sha])=>({path:'academic-site/'+file,mode:'100644',type:'blob',sha}))
   for(const [file,data] of Object.entries(source)){
    const path='academic-site/'+file
    const entry={path,mode:'100644',type:'blob'}

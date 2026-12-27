@@ -10,7 +10,7 @@
   "admin": "Admin",
   "pages": [
     {
-      "label": "About",
+      "label": "Home",
       "slug": "",
       "sections": [
         {
@@ -21,13 +21,19 @@
           "image": "/waistcoat.webp",
           "alt": "Dipankar Sarkar",
           "subtitle": "Green University of Bangladesh",
-          "text": "I’m a third-year software engineering student interested in how developers describe, design and evaluate software. I mentor junior students and lead the Green Software Engineering Club.",
+          "text": "I’m a third-year software engineering student studying how developers describe and design software. I also mentor junior students and lead the Green Software Engineering Club.",
           "items": [
             {
               "type": "Button",
               "icon": "Mail",
               "title": "Get in touch",
               "url": "mailto:mr.sarkar9979@gmail.com"
+            },
+            {
+              "type": "Link",
+              "title": "View CV",
+              "url": "/records/dipankar-sarkar-cv.pdf",
+              "icon": "File"
             },
             {
               "type": "Social",
@@ -77,64 +83,39 @@
           ]
         },
         {
-          "layout": "Rows",
-          "title": "Selected projects",
-          "nav": "Projects",
-          "id": "projects",
+          "id": "highlights",
+          "title": "Academic highlights",
           "items": [
             {
               "type": "Entry",
-              "title": "Bangla Bhojon",
-              "label": "Java · Swing",
-              "text": "A desktop application for restaurant staff to manage orders and prepare bills.",
-              "url": "https://github.com/dsdipu/bangla-bhojon",
-              "link": "View repository"
-            },
-            {
-              "type": "Entry",
-              "title": "Hostel Management System",
-              "label": "PHP · MySQL",
-              "text": "A web application for managing student accommodation records.",
-              "url": "https://github.com/dsdipu/Hostel-Management-System",
-              "link": "View repository"
-            },
-            {
-              "type": "Entry",
-              "title": "Khuda Lagche",
-              "label": "HTML · Tailwind CSS",
-              "text": "A responsive landing page showcasing Bangladeshi food.",
-              "url": "https://github.com/dsdipu/khuda-lagche",
-              "link": "View repository"
-            }
-          ]
-        },
-        {
-          "layout": "Rows",
-          "title": "Education & experience",
-          "nav": "Experience",
-          "id": "experience",
-          "items": [
-            {
-              "type": "Entry",
-              "label": "2024 – Present",
-              "title": "B.Sc. in Software Engineering",
-              "text": "Green University of Bangladesh · Dean’s Award recipient"
-            },
-            {
-              "type": "Entry",
-              "label": "Green Software Engineering Club",
-              "title": "President",
-              "text": "I organize technical workshops, peer code reviews and student-led learning activities."
-            },
-            {
-              "type": "Entry",
+              "title": "Software Engineering",
               "label": "Green University of Bangladesh",
-              "title": "Student mentor",
-              "text": "I’ve mentored two cohorts of junior students in C, Java, database systems and data flow diagrams.",
-              "link": "Explore mentorship",
-              "url": "/mentorship"
+              "text": "B.Sc. student since 2024. Named to the Dean’s List in Fall 2024 and Spring 2025.",
+              "url": "/profile",
+              "link": "Education & skills",
+              "icon": "Education"
+            },
+            {
+              "type": "Entry",
+              "title": "Student leadership",
+              "label": "Green Software Engineering Club",
+              "text": "As president, I organize workshops and peer code reviews. I also mentored two cohorts at GUB.",
+              "url": "/experience",
+              "link": "Experience & activities",
+              "icon": "Network"
+            },
+            {
+              "type": "Entry",
+              "title": "IDPC Logic Battle",
+              "label": "Competitive programming",
+              "text": "Second runner-up in the 2025 interdepartmental programming contest at GUB.",
+              "icon": "Code",
+              "url": "/achievements",
+              "link": "Awards & certificates"
             }
-          ]
+          ],
+          "layout": "Columns",
+          "text": ""
         },
         {
           "layout": "Text",
@@ -150,6 +131,75 @@
               "url": "mailto:mr.sarkar9979@gmail.com"
             }
           ]
+        }
+      ]
+    },
+    {
+      "label": "Projects",
+      "slug": "projects",
+      "group": "",
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Software projects",
+          "items": [
+            {
+              "type": "Link",
+              "title": "GitHub profile",
+              "url": "https://github.com/dsdipu",
+              "icon": "Github"
+            }
+          ],
+          "layout": "Text",
+          "text": "I’ve worked on desktop and web applications, from a restaurant billing system to a database-backed hostel management tool."
+        },
+        {
+          "id": "work",
+          "title": "Applications & websites",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Bangla Bhojon",
+              "label": "Java · Swing",
+              "text": "A desktop application for restaurant staff to manage orders and prepare bills.",
+              "url": "https://github.com/dsdipu/bangla-bhojon",
+              "link": "View repository",
+              "image": "/records/bangla-bhojon.webp",
+              "alt": "Bangla Bhojon interface"
+            },
+            {
+              "type": "Entry",
+              "title": "Hostel Management System",
+              "label": "PHP · MySQL",
+              "text": "A web application for managing student accommodation records.",
+              "url": "https://github.com/dsdipu/Hostel-Management-System",
+              "link": "View repository",
+              "image": "/records/hostel.png",
+              "alt": "Hostel Management System interface"
+            },
+            {
+              "type": "Entry",
+              "title": "Khuda Lagche",
+              "label": "HTML · Tailwind CSS",
+              "text": "A responsive landing page showcasing Bangladeshi food.",
+              "url": "https://github.com/dsdipu/khuda-lagche",
+              "link": "View repository",
+              "image": "/records/khuda.webp",
+              "alt": "Khuda Lagche interface"
+            },
+            {
+              "type": "Entry",
+              "title": "Personal academic portfolio",
+              "label": "HTML · CSS · JavaScript",
+              "text": "A responsive site for my academic background, projects and achievements.",
+              "url": "https://github.com/dsdipu/portfolio",
+              "link": "View repository",
+              "image": "/records/portfolio.png",
+              "alt": "Personal academic portfolio interface"
+            }
+          ],
+          "layout": "Gallery",
+          "text": ""
         }
       ]
     },
@@ -245,7 +295,601 @@
           ]
         }
       ]
+    },
+    {
+      "label": "Profile",
+      "slug": "profile",
+      "group": "Explore",
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Academic profile",
+          "items": [
+            {
+              "type": "Button",
+              "title": "View CV",
+              "url": "/records/dipankar-sarkar-cv.pdf",
+              "icon": "File"
+            },
+            {
+              "type": "Link",
+              "title": "Research interests",
+              "url": "/#research",
+              "icon": "Book"
+            }
+          ],
+          "layout": "Text",
+          "text": "I study software engineering at Green University of Bangladesh. My interest in teaching grew through mentoring, and I’m now exploring research in requirements engineering and software architecture."
+        },
+        {
+          "id": "education",
+          "title": "Education",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "B.Sc. in Software Engineering",
+              "label": "2024 – Present",
+              "text": "Green University of Bangladesh · Dhaka, Bangladesh",
+              "url": "/achievements",
+              "link": "Dean’s List records"
+            },
+            {
+              "type": "Entry",
+              "title": "Higher Secondary Certificate · Science",
+              "label": "2019 – 2021",
+              "text": "Kabi Nazrul Govt. College · GPA 5.00"
+            },
+            {
+              "type": "Entry",
+              "title": "Secondary School Certificate · Science",
+              "label": "2017 – 2019",
+              "text": "Sholla High School & College · GPA 4.78"
+            }
+          ],
+          "layout": "Rows",
+          "text": ""
+        },
+        {
+          "id": "skills",
+          "title": "Skills",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Programming & web",
+              "label": "",
+              "text": "C, C++, Java, Python, JavaScript, PHP, HTML and CSS.",
+              "icon": "Code",
+              "url": "/projects",
+              "link": "See projects"
+            },
+            {
+              "type": "Entry",
+              "title": "Computer science",
+              "label": "",
+              "text": "Database systems, SQL, object-oriented programming, operating systems, system design and Git.",
+              "icon": "Layers"
+            },
+            {
+              "type": "Entry",
+              "title": "Teaching & leadership",
+              "label": "",
+              "text": "Academic mentoring, technical writing, event management, communication and critical thinking.",
+              "icon": "Book",
+              "url": "/mentorship",
+              "link": "Teaching approach"
+            }
+          ],
+          "layout": "Columns",
+          "text": ""
+        },
+        {
+          "id": "languages",
+          "title": "Languages",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Bangla",
+              "label": "",
+              "text": "Native speaker, reader and writer."
+            },
+            {
+              "type": "Entry",
+              "title": "English",
+              "label": "",
+              "text": "Conversational speaking and listening. Proficient reading and writing."
+            },
+            {
+              "type": "Entry",
+              "title": "Hindi",
+              "label": "",
+              "text": "Fluent speaking and listening."
+            }
+          ],
+          "layout": "Columns",
+          "text": ""
+        },
+        {
+          "id": "elsewhere",
+          "title": "Elsewhere",
+          "items": [
+            {
+              "type": "Link",
+              "title": "GitHub",
+              "url": "https://github.com/dsdipu",
+              "icon": "Github"
+            },
+            {
+              "type": "Link",
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/dsdipu/",
+              "icon": "Linkedin"
+            },
+            {
+              "type": "Link",
+              "title": "YouTube",
+              "url": "https://youtube.com/@DIPUSWE",
+              "icon": ""
+            },
+            {
+              "type": "Link",
+              "title": "Facebook",
+              "url": "https://www.facebook.com/dsdipu0",
+              "icon": ""
+            },
+            {
+              "type": "Link",
+              "title": "Instagram",
+              "url": "https://instagram.com/dsdipu0",
+              "icon": ""
+            }
+          ],
+          "layout": "Text",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "label": "Experience",
+      "slug": "experience",
+      "group": "Explore",
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Leadership & experience",
+          "items": [
+            {
+              "type": "Link",
+              "title": "Leadership",
+              "url": "#leadership",
+              "icon": ""
+            },
+            {
+              "type": "Link",
+              "title": "Mentorship",
+              "url": "#mentoring",
+              "icon": ""
+            },
+            {
+              "type": "Link",
+              "title": "Competitions",
+              "url": "#competitions",
+              "icon": ""
+            },
+            {
+              "type": "Link",
+              "title": "Community",
+              "url": "#community",
+              "icon": ""
+            }
+          ],
+          "layout": "Text",
+          "text": "My work outside the classroom includes organizing technical workshops, mentoring junior students and representing my university at competitions."
+        },
+        {
+          "id": "leadership",
+          "title": "Campus leadership",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "President, GSEC",
+              "label": "September 2025",
+              "text": "I lead the Green Software Engineering Club and organize technical workshops, peer code reviews and student events.",
+              "image": "/records/president-gsec.webp",
+              "alt": "President, GSEC · September 2025",
+              "url": "",
+              "link": ""
+            },
+            {
+              "type": "Entry",
+              "title": "Joint Media & IT Secretary",
+              "label": "November 2025",
+              "text": "I support digital communication and IT operations for the Green University Sanatani Committee.",
+              "image": "/records/joint-media-it-secretary.webp",
+              "alt": "Joint Media & IT Secretary · November 2025",
+              "url": "",
+              "link": ""
+            },
+            {
+              "type": "Entry",
+              "title": "Campus Leader",
+              "label": "May 2026",
+              "text": "I represent TechnoNext Academy on campus and help students get involved in its programs.",
+              "image": "/records/campusAmbasadorTechnoNext.jpeg",
+              "alt": "Campus Leader · May 2026",
+              "url": "",
+              "link": ""
+            }
+          ],
+          "layout": "Gallery",
+          "text": ""
+        },
+        {
+          "id": "mentoring",
+          "title": "Student mentorship",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Batch 261",
+              "label": "Spring 2026",
+              "text": "Software Engineering · Green University of Bangladesh",
+              "image": "/spring.webp",
+              "alt": "Batch 261 · Spring 2026",
+              "url": "/mentorship",
+              "link": "Mentorship details"
+            },
+            {
+              "type": "Entry",
+              "title": "Batch 260",
+              "label": "Summer 2026",
+              "text": "Software Engineering · Green University of Bangladesh",
+              "image": "/summer.png",
+              "alt": "Batch 260 · Summer 2026",
+              "url": "/mentorship",
+              "link": "Mentorship details"
+            }
+          ],
+          "layout": "Gallery",
+          "text": ""
+        },
+        {
+          "id": "competitions",
+          "title": "Competitions",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "GUB Logic Battle",
+              "label": "March 2025",
+              "text": "Second runner-up in the Inter Department Programming Contest.",
+              "image": "/records/idpc-2nd-runner-up.webp",
+              "alt": "GUB Logic Battle · March 2025",
+              "url": "",
+              "link": ""
+            },
+            {
+              "type": "Entry",
+              "title": "CodeClash at Oscillon",
+              "label": "September 2025",
+              "text": "Represented GUB in an inter-university programming contest organized by IEEE AUST.",
+              "image": "/records/participant-aust-codeclash.webp",
+              "alt": "CodeClash at Oscillon · September 2025",
+              "url": "",
+              "link": ""
+            },
+            {
+              "type": "Entry",
+              "title": "Neuro Sprint 1.0",
+              "label": "November 2025",
+              "text": "Third place in the sprint typing competition organized by GENESIS.",
+              "image": "/records/typing-contest-3rd.webp",
+              "alt": "Neuro Sprint 1.0 · November 2025",
+              "url": "",
+              "link": ""
+            }
+          ],
+          "layout": "Gallery",
+          "text": ""
+        },
+        {
+          "id": "community",
+          "title": "Community & industry",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Planet LangLit",
+              "label": "January 2026",
+              "text": "Volunteered with the English Department to support the language and literature festival.",
+              "image": "/records/planet-langlit-volunteer.webp",
+              "alt": "Planet LangLit · January 2026",
+              "url": "",
+              "link": ""
+            },
+            {
+              "type": "Entry",
+              "title": "TechnoNext industry visit",
+              "label": "April 2026",
+              "text": "Visited TechnoNext to learn how software teams work in industry.",
+              "image": "/records/industryVisit.jpg",
+              "alt": "TechnoNext industry visit · April 2026",
+              "url": "",
+              "link": ""
+            }
+          ],
+          "layout": "Gallery",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "label": "Awards & certificates",
+      "slug": "achievements",
+      "group": "Explore",
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Awards & certificates",
+          "items": [
+            {
+              "type": "Link",
+              "title": "Certificate gallery",
+              "url": "#credentials",
+              "icon": ""
+            },
+            {
+              "type": "Link",
+              "title": "Other honours",
+              "url": "#honours",
+              "icon": ""
+            }
+          ],
+          "layout": "Text",
+          "text": "My academic and competition highlights include two semesters on the Dean’s List and second runner-up at GUB Logic Battle 2025."
+        },
+        {
+          "id": "credentials",
+          "title": "Certificate gallery",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Dean’s List · Fall 2024",
+              "label": "Green University of Bangladesh",
+              "text": "",
+              "image": "/records/certificate-1.webp",
+              "alt": "Dean’s List · Fall 2024 — Green University of Bangladesh",
+              "category": "Academic"
+            },
+            {
+              "type": "Entry",
+              "title": "Dean’s List · Spring 2025",
+              "label": "Green University of Bangladesh",
+              "text": "",
+              "image": "/records/certificate-2.webp",
+              "alt": "Dean’s List · Spring 2025 — Green University of Bangladesh",
+              "category": "Academic"
+            },
+            {
+              "type": "Entry",
+              "title": "IDPC · Second runner-up",
+              "label": "GUB Logic Battle 2025",
+              "text": "",
+              "image": "/records/certificate-3.webp",
+              "alt": "IDPC · Second runner-up — GUB Logic Battle 2025",
+              "category": "Competitions"
+            },
+            {
+              "type": "Entry",
+              "title": "Decoding the Basics of Research",
+              "label": "GURPC · May 2026",
+              "text": "",
+              "image": "/records/certificate-4.png",
+              "alt": "Decoding the Basics of Research — GURPC · May 2026",
+              "category": "Events"
+            },
+            {
+              "type": "Entry",
+              "title": "Sprint typing",
+              "label": "GENESIS",
+              "text": "",
+              "image": "/records/certificate-5.webp",
+              "alt": "Sprint typing — GENESIS",
+              "category": "Competitions"
+            },
+            {
+              "type": "Entry",
+              "title": "IEEE Day",
+              "label": "IEEE GUB",
+              "text": "",
+              "image": "/records/certificate-6.webp",
+              "alt": "IEEE Day — IEEE GUB",
+              "category": "Events"
+            },
+            {
+              "type": "Entry",
+              "title": "Blockchain technology",
+              "label": "IEEE GUB",
+              "text": "",
+              "image": "/records/certificate-7.webp",
+              "alt": "Blockchain technology — IEEE GUB",
+              "category": "Events"
+            },
+            {
+              "type": "Entry",
+              "title": "C programming",
+              "label": "DataFlair",
+              "text": "",
+              "image": "/records/certificate-8.webp",
+              "alt": "C programming — DataFlair",
+              "category": "Courses"
+            },
+            {
+              "type": "Entry",
+              "title": "WordPress development",
+              "label": "Coursera",
+              "text": "",
+              "image": "/records/certificate-9.webp",
+              "alt": "WordPress development — Coursera",
+              "category": "Courses"
+            },
+            {
+              "type": "Entry",
+              "title": "WordPress development",
+              "label": "W3Topper",
+              "text": "",
+              "image": "/records/certificate-10.webp",
+              "alt": "WordPress development — W3Topper",
+              "category": "Courses"
+            },
+            {
+              "type": "Entry",
+              "title": "HTML",
+              "label": "Udemy",
+              "text": "",
+              "image": "/records/certificate-11.webp",
+              "alt": "HTML — Udemy",
+              "category": "Courses"
+            },
+            {
+              "type": "Entry",
+              "title": "HTML5 & CSS3",
+              "label": "Udemy",
+              "text": "",
+              "image": "/records/certificate-12.webp",
+              "alt": "HTML5 & CSS3 — Udemy",
+              "category": "Courses"
+            },
+            {
+              "type": "Entry",
+              "title": "CSS & JavaScript",
+              "label": "Udemy",
+              "text": "",
+              "image": "/records/certificate-13.webp",
+              "alt": "CSS & JavaScript — Udemy",
+              "category": "Courses"
+            },
+            {
+              "type": "Entry",
+              "title": "Basic freelancing",
+              "label": "10 Minute School",
+              "text": "",
+              "image": "/records/certificate-14.webp",
+              "alt": "Basic freelancing — 10 Minute School",
+              "category": "Courses"
+            },
+            {
+              "type": "Entry",
+              "title": "Smart Money Skills for Life",
+              "label": "Passport to Learning",
+              "text": "",
+              "image": "/records/certificate-15.jpg",
+              "alt": "Smart Money Skills for Life — Passport to Learning",
+              "category": "Courses"
+            },
+            {
+              "type": "Entry",
+              "title": "IQ test",
+              "label": "Cerebrum",
+              "text": "",
+              "image": "/records/certificate-16.webp",
+              "alt": "IQ test — Cerebrum",
+              "category": "Assessments"
+            }
+          ],
+          "layout": "Gallery",
+          "text": ""
+        },
+        {
+          "id": "honours",
+          "title": "Other honours",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Top academic result in batch",
+              "label": "",
+              "text": "",
+              "image": "/records/top-academic-result-in-batch.webp",
+              "alt": "Top academic result in batch"
+            },
+            {
+              "type": "Entry",
+              "title": "Departmental recognition for IDPC",
+              "label": "",
+              "text": "",
+              "image": "/records/departmental-honor-for-idpc-logic-battle.webp",
+              "alt": "Departmental recognition for IDPC"
+            },
+            {
+              "type": "Entry",
+              "title": "Fruit Festival gaming prize",
+              "label": "",
+              "text": "",
+              "image": "/records/fruit-festival-gaming-prize.webp",
+              "alt": "Fruit Festival gaming prize"
+            }
+          ],
+          "layout": "Gallery",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "label": "Writing & resources",
+      "slug": "writing",
+      "group": "Explore",
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Writing & resources",
+          "items": [
+            {
+              "type": "Button",
+              "title": "Course materials",
+              "url": "https://dsdipu.vercel.app/pages/course-materials.html",
+              "icon": "Book"
+            },
+            {
+              "type": "Link",
+              "title": "Video lessons",
+              "url": "https://youtube.com/@DIPUSWE",
+              "icon": "Globe"
+            }
+          ],
+          "layout": "Text",
+          "text": "Notes from my time as a student, club president and mentor."
+        },
+        {
+          "id": "articles",
+          "title": "Articles",
+          "items": [
+            {
+              "type": "Entry",
+              "title": "Leading a University Club: What I Learned in My First Year as President of GSEC",
+              "label": "Leadership",
+              "text": "What running GSEC taught me about listening, delegating and organizing student events.",
+              "url": "https://dsdipu.vercel.app/pages/post-leadership.html",
+              "link": "Read article"
+            },
+            {
+              "type": "Entry",
+              "title": "Why Every CS Student Should Learn Data Structures Early",
+              "label": "Programming",
+              "text": "How a contest problem changed the way I choose data structures.",
+              "url": "https://dsdipu.vercel.app/pages/post-datastructures.html",
+              "link": "Read article"
+            },
+            {
+              "type": "Entry",
+              "title": "How I Balance Academics, Mentorship & Self-Learning Without Burning Out",
+              "label": "Student life",
+              "text": "How I divide my time between classes, mentorship and independent study.",
+              "url": "https://dsdipu.vercel.app/pages/post-balance.html",
+              "link": "Read article"
+            }
+          ],
+          "layout": "Rows",
+          "text": ""
+        }
+      ]
     }
   ],
-  "logo": "/ds.png"
+  "logo": "/ds.png",
+  "menu": "Explore"
 }

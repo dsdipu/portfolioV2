@@ -4,9 +4,9 @@ import Site from './site'
 import base from './content.json'
 import {ChevronUp,ChevronDown,Copy,Trash2,Eye,EyeOff} from 'lucide-react'
 const slugify=(s:string)=>s.toLowerCase().replace(/[^a-z0-9-]+/g,'-')
-const layouts=['Profile','Columns','Rows','Text'],types=['Topic','Entry','Text','Image','Button','Link','Social','Divider']
+const layouts=['Profile','Columns','Rows','Text','Gallery'],types=['Topic','Entry','Text','Image','Button','Link','Social','Divider']
 const icons=['','File','Network','Layers','Book','Code','Globe','Education','Mail','Github','Linkedin']
-const names:any={nav:'Navigation link label (optional)',id:'Section ID',title:'Title',more:'Expand label',alt:'Image description',detail:'Expandable text',link:'Link label',label:'Label',image:'Image URL',url:'Destination URL',slug:'Page URL',type:'Element',admin:'Admin link label'}
+const names:any={menu:"Dropdown name",category:"Gallery category",group:"Navigation placement",nav:'Navigation link label (optional)',id:'Section ID',title:'Title',more:'Expand label',alt:'Image description',detail:'Expandable text',link:'Link label',label:'Label',image:'Image URL',url:'Destination URL',slug:'Page URL',type:'Element',admin:'Admin link label'}
 export default function Editor({initial}:{initial:any}){
  const [c,set]=useState<any>(initial.content),[id,version]=useState(initial.id),[n,page]=useState(0),[status,note]=useState(initial.live?'Published':'Draft'),[preview,show]=useState(false),[busy,lock]=useState(false),[history,list]=useState<any[]>([]),[dirty,mark]=useState(false)
  const p=c.pages[n],api='/api/content'
@@ -24,6 +24,11 @@ export default function Editor({initial}:{initial:any}){
  const source:Record<string,string>=await(await fetch('/api/source')).json() as Record<string,string>
  const files:Record<string,Uint8Array>={}
  for(const key in source)files[key]=Uint8Array.from(atob(source[key]),ch=>ch.charCodeAt(0))
+ for(const file of Object.keys(await import('../records.json').then(r=>r.default))){
+ const response=await fetch(file.slice(6))
+ if(!response.ok)throw Error()
+ files[file]=new Uint8Array(await response.arrayBuffer())
+ }
  const json=JSON.stringify(c,null,2)
  files['app/content.json']=strToU8(json)
  let total=0
@@ -71,7 +76,7 @@ export default function Editor({initial}:{initial:any}){
  }
  function field(o:any,k:string,options?:string[]){
  const props={value:o[k]||'',onChange:(e:any)=>{o[k]=['slug','id'].includes(k)?slugify(e.target.value):e.target.value;change()}}
- return <label key={k}>{names[k]||k}{options?<select {...props}>{options.map(a=><option key={a} value={a}>{a||'None'}</option>)}</select>:['text','detail','description'].includes(k)?<textarea rows={4} {...props}/>:<input type={['accent','background'].includes(k)?'color':'text'} {...props}/>}
+ return <label key={k}>{names[k]||k}{options?<select {...props}>{options.map(a=><option key={a} value={a}>{a||(k==='group'?'Main navigation':'None')}</option>)}</select>:['text','detail','description'].includes(k)?<textarea rows={4} {...props}/>:<input type={['accent','background'].includes(k)?'color':'text'} {...props}/>}
  {['image','logo','url'].includes(k)&&<input aria-label="Upload file" type="file" accept={'image/webp,image/jpeg,image/png,image/gif'+(k==='url'?',application/pdf':'')} onChange={e=>upload(o,k,e.target.files?.[0])}/>}</label>
  }
  function controls(arr:any[],i:number){
@@ -90,7 +95,7 @@ export default function Editor({initial}:{initial:any}){
  if(num)replace(result.content);else list([...result,{id:0}])}catch{note('Unable to load history')}
  }
  return <div className="studio"><div className="bar"><strong>Portfolio studio</strong><span role="status">{status}</span><button onClick={()=>show(!preview)}>{preview?'Edit':'Preview'}</button><button disabled={busy} onClick={()=>save(false)}>Save draft</button><button className="primary" disabled={busy} onClick={()=>save(true)}>Publish</button><a href="/" target="_blank">View site</a></div>
- {preview?<Site c={c} index={n}/>:<div className="desk"><fieldset disabled={busy}><details><summary>Site settings</summary>{['name','brand','logo','title','description','accent','background','footer','admin'].map(k=>field(c,k))}{field(c,'font',['Serif','Sans'])}</details>
+ {preview?<Site c={c} index={n}/>:<div className="desk"><fieldset disabled={busy}><details><summary>Site settings</summary>{['name','brand','logo','menu','title','description','accent','background','footer','admin'].map(k=>field(c,k))}{field(c,'font',['Serif','Sans'])}</details>
  <details><summary>History & backups</summary>
  <button onClick={()=>load()}>Load history</button>{history.map(v=><button key={v.id} onClick={()=>load(v.id)}>{v.id?'Restore '+(v.live?'published':'draft')+' · '+new Date(v.stamp).toLocaleString():'Restore original'}</button>)}
  <p>Review a restored version before publishing it.</p>
@@ -101,10 +106,10 @@ export default function Editor({initial}:{initial:any}){
  <button onClick={backup}>Download GitHub ZIP</button><p>Includes current edits, code, media and GitHub instructions in GITHUB.md.</p>
  <h3>Pages</h3>{c.pages.map((q:any,j:number)=><button className={j===n?'primary':''} key={j} onClick={()=>page(j)}>{q.label||'Untitled'} {q.hidden?'(hidden)':''}</button>)}
  <button onClick={()=>{page(c.pages.length);c.pages.push({slug:'page-'+Date.now(),label:'New page',sections:[]});change()}}>+ New page</button>
- </fieldset><fieldset key={n} disabled={busy}><h3>{p.label}</h3>{n>0&&controls(c.pages,n)}{field(p,'label')}{n>0&&field(p,'slug')}
+ </fieldset><fieldset key={n} disabled={busy}><h3>{p.label}</h3>{n>0&&controls(c.pages,n)}{field(p,'label')}{n>0&&field(p,'slug')}{n>0&&field(p,'group',['','Explore'])}
  <h3>Sections</h3>{p.sections.map((s:any,i:number)=><details key={i}><summary>{s.title||s.layout} {s.hidden?'(hidden)':''}</summary>{controls(p.sections,i)}{field(s,'layout',layouts)}
  {['title','id','nav',...(s.layout==='Profile'?['label','subtitle','location','image','alt']:[]),'text'].map(k=>field(s,k))}
- <h3>Elements</h3>{s.items.map((b:any,j:number)=><details key={j}><summary>{b.title||b.type} {b.hidden?'(hidden)':''}</summary>{controls(s.items,j)}{field(b,'type',types)}{b.type!=='Divider'&&<>{field(b,'title')}{field(b,'icon',icons)}{(!['Button','Link','Social'].includes(b.type))&&['label','text','detail','more','image','alt','link'].map(k=>field(b,k))}{field(b,'url')}</>}</details>)}
- <button onClick={()=>{s.items.push({type:'Text',title:'New element'});change()}}>+ Add element</button></details>)}
+ <h3>Elements</h3>{s.items.map((b:any,j:number)=><details key={j}><summary>{b.title||b.type} {b.hidden?'(hidden)':''}</summary>{controls(s.items,j)}{field(b,'type',types)}{b.type!=='Divider'&&<>{field(b,'title')}{field(b,'icon',icons)}{(!['Button','Link','Social'].includes(b.type))&&['label','text','detail','more','image','alt','link',...(s.layout==='Gallery'?['category']:[])].map(k=>field(b,k))}{field(b,'url')}</>}</details>)}
+ <button onClick={()=>{s.items.push({type:s.layout==='Gallery'?'Entry':'Text',title:'New element'});change()}}>+ Add element</button></details>)}
  <button className="primary" onClick={()=>{p.sections.push({layout:'Text',id:'section-'+Date.now(),title:'New section',items:[]});change()}}>+ Add section</button></fieldset></div>}</div>
 }
