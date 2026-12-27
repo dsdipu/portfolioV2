@@ -52,12 +52,21 @@ async function publish({content,id}){
  await github('/git/refs/heads/main',{sha:commit.sha,force:false},'PATCH')
  return {id:commit.sha,content:JSON.parse(json)}
 }
+function readJson(req){
+ try{
+  const raw=req.body
+  const data=typeof raw==='string'||Buffer.isBuffer(raw)?JSON.parse(raw.toString()):raw
+  if(data&&typeof data==='object'&&!Array.isArray(data))return data
+ }catch{}
+ fail(400,'Invalid JSON request. Reload and try again.')
+}
 module.exports=async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store')
  res.setHeader('X-Content-Type-Options','nosniff')
  const send=(code,value)=>res.status(code).json(value)
  try{
-  const {ADMIN_USERNAME:user,ADMIN_PASSWORD_HASH:hash,JWT_SECRET:secret,GITHUB_TOKEN:token}=process.env
+  const {ADMIN_USERNAME:rawUser,ADMIN_PASSWORD_HASH:rawHash,JWT_SECRET:secret,GITHUB_TOKEN:token}=process.env
+  const user=rawUser?.trim(),hash=rawHash?.trim()
   if(!user||!/^[a-f0-9]{32}:[a-f0-9]{128}$/.test(hash||'')||!secret||secret.length<32||!token?.trim())fail(503,'Check the four Production environment variables and redeploy.')
   const mac=value=>crypto.createHmac('sha256',secret).update(value).digest('hex')
   const sign=value=>mac('session:'+user+':'+hash+':'+value)
@@ -73,11 +82,16 @@ module.exports=async function handler(req,res){
    const limit=attempts.get(ip)||{count:0,until:now+60000}
    attempts.set(ip,limit)
    if(++limit.count>6)fail(429,'Wait one minute before retrying.')
-   const {username,password}=req.body||{}
-   if(typeof password!=='string'||password.length>256)fail(401,'Check your username and password.')
+   const {username,password}=readJson(req)
+   if(typeof username!=='string'||typeof password!=='string'||password.length>256)fail(400,'Invalid login form. Refresh and try again.')
    const [salt,digest]=hash.split(':')
    const key=await scrypt(password,salt,64,{N:131072,r:8,p:1,maxmem:256*1024*1024})
-   if(!eq(key,Buffer.from(digest,'hex'))||username!==user)fail(401,'Check your username and password.')
+   const matches=eq(key,Buffer.from(digest,'hex'))
+   const sameUser=username.trim()===user
+   if(!matches||!sameUser){
+    console.warn(sameUser?'Studio login rejected: password does not match production hash':'Studio login rejected: username does not match production configuration')
+    fail(401,'Check your username and password.')
+   }
    attempts.delete(ip)
    const value=(now+28800000)+'.'+crypto.randomBytes(16).toString('hex')
    cookie(value+'.'+sign(value),28800)
@@ -85,7 +99,7 @@ module.exports=async function handler(req,res){
   }
   const match=/(?:^|; *)__Host-portfolio=((\d{13})\.[a-f0-9]{32})\.([a-f0-9]{64})(?:;|$)/.exec(req.headers.cookie||'')
   if(!match||Number(match[2])<=Date.now()||!eq(Buffer.from(sign(match[1])),Buffer.from(match[3])))fail(401,'Sign in again.')
-  if(post&&action==='publish')return send(200,await publish(req.body))
+  if(post&&action==='publish')return send(200,await publish(readJson(req)))
   if(!post&&action==='history'){
    if(req.query.id){
     if(!/^[a-f0-9]{40}$/.test(req.query.id))fail(400,'Invalid revision.')
