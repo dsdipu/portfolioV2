@@ -178,6 +178,17 @@
           "items": [
             {
               "type": "Entry",
+              "title": "Amraeito · আমরাইতো",
+              "label": "JavaScript · Cloudflare Workers · R2",
+              "text": "I built a Bengali website where volunteers can apply to join community projects across Bangladesh. Organizers can review applications, publish updates, upload photos and embed YouTube videos.",
+              "url": "https://amraeito.dpdns.org/",
+              "link": "Visit Amraeito",
+              "image": "/amraeito.webp",
+              "alt": "Amraeito foundation logo",
+              "sourceUrl": "https://github.com/dsdipu/amraeito"
+            },
+            {
+              "type": "Entry",
               "title": "Bangla Bhojon",
               "label": "Java · Swing",
               "text": "A desktop application for restaurant staff to manage orders and prepare bills.",
