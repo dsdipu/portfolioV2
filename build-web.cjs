@@ -31,6 +31,7 @@ const script=buildSync({...cfg,platform:'browser',stdin:{resolveDir:src,loader:'
 import React from 'react'
 import {hydrateRoot,createRoot} from 'react-dom/client'
 import Site from './app/site'
+import '../profile-links.js'
 const snapshot=${JSON.stringify(content)}
 const container=document.querySelector('#portfolio')
 const slug=location.pathname.replace(/^\\/|\\/$/g,'').replace(/\\.html$/,'').replace(/^index$/,'')

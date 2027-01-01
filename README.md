@@ -113,7 +113,7 @@ Keep the editor on loopback. The local username and password hash live in `.env`
 
 **Build locally** updates the source content, selected media and local `web/` export. Local history is independent of GitHub. Check the latest changes on `main` before releasing from another computer.
 
-For a manual release, update the version in **Site settings**, run `npm run build`, inspect the diff and open a pull request. Check the Vercel preview before merging. Production builds from source, so editing only the tracked `web/` snapshot will not update the live site.
+For a manual release, update the version in **Site settings**, run `npm run build`, inspect the diff and open a pull request. Check the Vercel preview before merging. Production builds from source. The generated `web/` directory stays local.
 
 </details>
 
@@ -146,3 +146,6 @@ Inspect the original design in a separate directory with `git worktree add --det
   <a href="https://www.linkedin.com/in/dsdipu/">LinkedIn</a> ·
   <a href="https://dsdipu.vercel.app/#contact">Get in touch</a>
 </p>
+
+
+Public profile links are maintained in [developer-profile](https://github.com/dsdipu/developer-profile/blob/main/profile.json). Local destinations remain available offline. The previous developer-links.json is retained for older sites.
